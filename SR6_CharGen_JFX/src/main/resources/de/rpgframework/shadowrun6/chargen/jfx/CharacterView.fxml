@@ -6,7 +6,7 @@
 <?import javafx.scene.control.Label?>
 <?import org.prelle.javafx.Tabs?>
 
-<HBox styleClass="character-sheet" maxHeight="1.7976931348623157E308" maxWidth="1400" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.rpgframework.shadowrun6.chargen.jfx.CharacterOverviewController">
+<HBox styleClass="character-sheet" maxHeight="1.7976931348623157E308" maxWidth="1600" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.rpgframework.shadowrun6.chargen.jfx.CharacterOverviewController">
    <Tabs fx:id="tabs" orientation="VERTICAL" >
       <Label fx:id="tabBasic"     text="%tab.basic"/>
       <Label fx:id="tabSkills"    text="%tab.skills"/>

@@ -184,8 +184,8 @@ public class ComLinkMain extends EdenClientApplication {
 						.collect(Collectors.toList());
 		stage.getIcons().addAll(images);
 
-		int prefWidth = Math.min( (int)Screen.getPrimary().getVisualBounds().getWidth(), 1600);
-    	int prefHeight = Math.min( (int)Screen.getPrimary().getVisualBounds().getHeight(), 900);
+		int prefWidth = Math.min( (int)Screen.getPrimary().getVisualBounds().getWidth(), 1800);
+    	int prefHeight = Math.min( (int)Screen.getPrimary().getVisualBounds().getHeight(),1400);
     	System.out.println("Start with "+prefWidth+"x"+prefHeight);
 		stage.setWidth(prefWidth);
 		stage.setHeight(prefHeight);
