@@ -1,7 +1,6 @@
 package de.rpgframework.shadowrun6.chargen.jfx.page;
 
 import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
 
 import de.rpgframework.jfx.section.AppearanceSection;
 import de.rpgframework.shadowrun6.chargen.charctrl.SR6CharacterController;
@@ -11,6 +10,7 @@ import de.rpgframework.shadowrun6.chargen.jfx.section.CritterPowerSection;
 import de.rpgframework.shadowrun6.chargen.jfx.section.QualityPathsSection;
 import de.rpgframework.shadowrun6.chargen.jfx.section.SR6QualitySection;
 import javafx.fxml.FXML;
+import javafx.scene.layout.VBox;
 
 /**
  * Controller for BasicPage.fxml.
@@ -22,6 +22,7 @@ public class BasicPageController {
 	@FXML private BasicDataSection secBasicData;
 	@FXML private AppearanceSection secAppearance;
 	@FXML private AttributeSection secAttrib;
+	@FXML private VBox rightOfAttrib;
 	@FXML private SR6QualitySection secQualities;
 	@FXML private QualityPathsSection secQualPaths;
 	@FXML private CritterPowerSection secCritterPower;
@@ -42,9 +43,19 @@ public class BasicPageController {
 
 	//-------------------------------------------------------------------
 	public void refresh() {
+		boolean usesExpert = false;
 		if (secBasicData != null) secBasicData.refresh();
 		if (secAppearance != null) secAppearance.refresh();
-		if (secAttrib != null) secAttrib.refresh();
+		if (secAttrib != null) {
+			secAttrib.refresh();
+			usesExpert = secAttrib.getTable().isExpertModeAvailable();
+			if (usesExpert) {
+				
+			} else {
+				secAttrib.setPrefWidth(450);
+				secAttrib.setMinWidth(400);
+			}
+		}
 		if (secQualities != null) secQualities.refresh();
 		if (secQualPaths != null) secQualPaths.refresh();
 		if (secCritterPower != null) secCritterPower.refresh();
@@ -55,12 +66,17 @@ public class BasicPageController {
 				secCritterPower.setVisible(hasCritterPowers);
 				secCritterPower.setManaged(hasCritterPowers);
 			}
-			boolean hasQualityPaths = !control.getModel().getQualityPaths().isEmpty();
+			boolean hasQualityPaths = control.getModel().isInCareerMode();
 			if (secQualPaths != null) {
 				secQualPaths.setVisible(hasQualityPaths);
 				secQualPaths.setManaged(hasQualityPaths);
 			}
 		}
+		
+		secQualPaths.setPrefWidth(usesExpert?200:350);
+		rightOfAttrib.setPrefWidth(usesExpert?220:350);
+		rightOfAttrib.setMinWidth(usesExpert?220:350);
+		secCritterPower.setMinWidth(usesExpert?200:350);
 	}
 
 }

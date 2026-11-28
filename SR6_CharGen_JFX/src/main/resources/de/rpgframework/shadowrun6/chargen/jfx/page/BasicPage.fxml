@@ -4,6 +4,7 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import de.rpgframework.jfx.section.AppearanceSection?>
 <?import de.rpgframework.shadowrun6.chargen.jfx.section.AttributeSection?>
@@ -28,11 +29,15 @@
       <SR6QualitySection fx:id="secQualities" minHeight="200.0" GridPane.columnIndex="2" GridPane.rowIndex="0" GridPane.rowSpan="2" />
       <HBox spacing="20.0" GridPane.rowIndex="1">
         <children>
-            <AttributeSection fx:id="secAttrib" minWidth="690.0" prefWidth="700" HBox.hgrow="SOMETIMES"/>
-            <CritterPowerSection fx:id="secCritterPower" minWidth="300" prefWidth="350" HBox.hgrow="SOMETIMES" maxWidth="700.0"/>
+            <AttributeSection fx:id="secAttrib" minWidth="650.0" prefWidth="700" HBox.hgrow="SOMETIMES"/>
+            <VBox fx:id="rightOfAttrib" minWidth="200" prefWidth="320" HBox.hgrow="SOMETIMES" maxWidth="700.0" spacing="20.0">
+                <children>
+                    <CritterPowerSection fx:id="secCritterPower" VBox.vgrow="SOMETIMES" prefHeight="250"/>
+                    <QualityPathsSection fx:id="secQualPaths"  VBox.vgrow="SOMETIMES" prefHeight="200"/>
+                </children>
+            </VBox>
         </children>
       </HBox>
-      <QualityPathsSection fx:id="secQualPaths" GridPane.rowIndex="2" />
     </children>
    <styleClass>
       <String fx:value="charview-page" />

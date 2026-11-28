@@ -137,4 +137,12 @@ public class AttributeSection extends Section {
 		table.refresh();
 	}
 
+	//-------------------------------------------------------------------
+	/**
+	 * @return the table
+	 */
+	public ShadowrunAttributeTable<SR6Skill, SR6SkillValue, Shadowrun6Character> getTable() {
+		return table;
+	}
+
 }
