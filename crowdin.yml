@@ -1,0 +1,8 @@
+files:
+  - source: '*.properties'
+    ignore:
+      - '*_de.properties'
+      - '*_fr.properties'
+      - '*_pt.properties'
+      - '*_ru.properties'
+    translation: '%original_path%/%file_name%_%two_letters_code%.properties'
