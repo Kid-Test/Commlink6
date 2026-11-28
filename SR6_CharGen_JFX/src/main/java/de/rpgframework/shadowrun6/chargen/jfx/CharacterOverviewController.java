@@ -105,13 +105,14 @@ public class CharacterOverviewController {
 		tabs.selectedProperty().addListener((_, _, n) -> {
 			if (syncing || n == null) return;
 			tabPages.stream()
-				.filter(e -> e.getKey() == n)
+				.filter(e -> e.getKey() == n && e.getValue().isVisible() && e.getValue().isManaged())
 				.findFirst()
 				.ifPresent(e -> scrollTo(e.getValue()));
 		});
 
 		// Select the tab matching the scroll position
 		scroll.vvalueProperty().addListener((_, _, _) -> selectTabForScrollPosition());
+		refreshVisibility();
 	}
 
 	//-------------------------------------------------------------------
@@ -183,6 +184,12 @@ public class CharacterOverviewController {
 		if (pageSocialController != null) pageSocialController.refresh();
 		if (pageRewardsController != null) pageRewardsController.refresh();
 
+		refreshVisibility();
+	}
+
+	//-------------------------------------------------------------------
+	private void refreshVisibility() {
+		showCareerPages();
 		if (control != null && control.getModel() != null) {
 			MagicOrResonanceType mtype = control.getModel().getMagicOrResonanceType();
 			boolean usesMagic = mtype != null && mtype.usesMagic();
@@ -204,8 +211,12 @@ public class CharacterOverviewController {
 				tabResonance.setVisible(usesResonance);
 				tabResonance.setManaged(usesResonance);
 			}
+		} else {
+			if (pageMagic != null) { pageMagic.setVisible(false); pageMagic.setManaged(false); }
+			if (tabMagic != null) { tabMagic.setVisible(false); tabMagic.setManaged(false); }
+			if (pageResonance != null) { pageResonance.setVisible(false); pageResonance.setManaged(false); }
+			if (tabResonance != null) { tabResonance.setVisible(false); tabResonance.setManaged(false); }
 		}
-		showCareerPages();
 	}
 
 	//-------------------------------------------------------------------
@@ -213,7 +224,8 @@ public class CharacterOverviewController {
 	 * Runs and downtime only exist after character creation
 	 */
 	private void showCareerPages() {
-		boolean career = control != null && !(control instanceof SR6CharacterGenerator);
+		boolean career = (control != null && !(control instanceof SR6CharacterGenerator))
+				|| (control != null && control.getModel() != null && control.getModel().isInCareerMode());
 		Stream.of(pageRewards, tabRewards).forEach(node -> {
 			if (node != null) {
 				node.setVisible(career);
@@ -239,7 +251,7 @@ public class CharacterOverviewController {
 			pageRewardsController.updateController(control);
 			pageRewardsController.setOnChange(this::refresh);
 		}
-		showCareerPages();
+		refreshVisibility();
 	}
 
 }
