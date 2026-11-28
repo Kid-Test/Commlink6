@@ -49,6 +49,7 @@ Thumbs.db
 *.mov
 *.wmv
 *.jar
+*.md
 
 /.settings/
 /.claude/
