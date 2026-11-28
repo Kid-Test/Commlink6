@@ -11,6 +11,7 @@ import org.prelle.javafx.FlexibleApplication;
 import org.prelle.javafx.JavaFXConstants;
 import org.prelle.javafx.OptionalNodePane;
 import org.prelle.javafx.Page;
+import org.prelle.javafx.PagePile.TabPolicy;
 import org.prelle.javafx.ResponsiveControlManager;
 import org.prelle.javafx.SymbolIcon;
 import org.prelle.javafx.WindowMode;
@@ -86,7 +87,9 @@ public class SR6CharacterViewLayout extends CharacterViewLayout<ShadowrunAttribu
 		initPages();
 
 		onePage = new Page("", graphic);
-		setContent(onePage);
+		pages.setTabPolicy(TabPolicy.AS_NEEDED);
+		pages.getPages().add(onePage);
+//		setContent(onePage);
 
 		setOnBackAction(_ -> closeRequested());
 	}
@@ -165,6 +168,7 @@ public class SR6CharacterViewLayout extends CharacterViewLayout<ShadowrunAttribu
 	public void startCreation(CharacterGenerator<?,?> charGen) {
 		logger.log(Level.WARNING, "ENTER: Start creation");
 		onePage.getHeader().setText(charGen.getModel().getName());
+		pages.getHeader().setText(charGen.getModel().getName());
 		GeneratorWrapper wrapper = (GeneratorWrapper) charGen;
 
 		logger.log(Level.ERROR, "Inform "+wrapper.getWrapped());
@@ -202,6 +206,7 @@ public class SR6CharacterViewLayout extends CharacterViewLayout<ShadowrunAttribu
 
 		try {
 			onePage.getHeader().setText(model.getName());
+			pages.getHeader().setText(model.getName());
 
 			control.addListener(this);
 			refreshController(true);
@@ -303,6 +308,7 @@ public class SR6CharacterViewLayout extends CharacterViewLayout<ShadowrunAttribu
 			lbMode.setText(ResourceI18N.get(UI, "label.mode.chargen"));
 		}
 		onePage.getHeader().setText(control.getModel().getName());
+		pages.getHeader().setText(control.getModel().getName());
 
 		if (uiController != null) {
 			uiController.refresh();
