@@ -149,7 +149,7 @@ public class SR6CharacterViewLayout extends CharacterViewLayout<ShadowrunAttribu
 		loader.setBuilderFactory(new ExtendedComponentBuilderFactory());
 		try {
 			//graphic = loader.load();
-			optional = new OptionalNodePane(loader.load(), null);
+			optional = new OptionalNodePane(loader.load(), null, false);
 			graphic = optional;
 			uiController = loader.getController();
 		} catch (IOException e) {
