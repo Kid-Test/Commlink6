@@ -1,8 +1,7 @@
 files:
-  - source: '*.properties'
+  - source: '**/src/main/resources/**/*.properties'
     ignore:
-      - '*_de.properties'
-      - '*_fr.properties'
-      - '*_pt.properties'
-      - '*_ru.properties'
+      - '*_??.properties'
+      - '**/logging.properties'
+      - '**/loglevel.properties'
     translation: '%original_path%/%file_name%_%two_letters_code%.properties'
