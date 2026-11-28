@@ -9,6 +9,7 @@ import java.util.ResourceBundle;
 import org.prelle.javafx.ExtendedComponentBuilderFactory;
 import org.prelle.javafx.FlexibleApplication;
 import org.prelle.javafx.JavaFXConstants;
+import org.prelle.javafx.OptionalNodePane;
 import org.prelle.javafx.Page;
 import org.prelle.javafx.ResponsiveControlManager;
 import org.prelle.javafx.SymbolIcon;
@@ -70,6 +71,7 @@ public class SR6CharacterViewLayout extends CharacterViewLayout<ShadowrunAttribu
 	private VBox bxHoverToDo;
 	private Node graphic;
 	private Page onePage;
+	private OptionalNodePane optional;
 
 	private boolean refreshScheduled = false;
 	private boolean refreshing = false;
@@ -146,7 +148,9 @@ public class SR6CharacterViewLayout extends CharacterViewLayout<ShadowrunAttribu
 				);
 		loader.setBuilderFactory(new ExtendedComponentBuilderFactory());
 		try {
-			graphic = loader.load();
+			//graphic = loader.load();
+			optional = new OptionalNodePane(loader.load(), null);
+			graphic = optional;
 			uiController = loader.getController();
 		} catch (IOException e) {
 			logger.log(Level.ERROR, "Failed loading CharacterView.fxml", e);

@@ -199,7 +199,8 @@ public class ComLinkMain extends EdenClientApplication {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-        setStyle(stage.getScene(), FlexibleApplication.DARK_STYLE);
+		ResponsiveControlManager.setBreakpoints(1400, 1800);
+		setStyle(stage.getScene(), FlexibleApplication.DARK_STYLE);
         stage.getScene().getStylesheets().add(de.rpgframework.jfx.Constants.class.getResource("css/rpgframework.css").toExternalForm());
         stage.getScene().getStylesheets().add(getClass().getResource("styles.css").toExternalForm());
 
