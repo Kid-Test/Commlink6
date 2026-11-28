@@ -258,7 +258,7 @@ public class SR6CharacterViewLayout extends CharacterViewLayout<ShadowrunAttribu
 		refreshing = true;
 		try {
 			if (uiController != null) {
-				uiController.updateController(control);
+				uiController.updateController(control, optional);
 			}
 			refreshPages();
 			refreshSidebar();

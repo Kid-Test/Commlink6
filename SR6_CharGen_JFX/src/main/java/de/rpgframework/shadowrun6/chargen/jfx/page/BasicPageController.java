@@ -1,8 +1,13 @@
 package de.rpgframework.shadowrun6.chargen.jfx.page;
 
 import java.lang.System.Logger;
+import java.util.Locale;
 
+import org.prelle.javafx.OptionalNodePane;
+
+import de.rpgframework.jfx.GenericDescriptionVBox;
 import de.rpgframework.jfx.section.AppearanceSection;
+import de.rpgframework.shadowrun6.Shadowrun6Tools;
 import de.rpgframework.shadowrun6.chargen.charctrl.SR6CharacterController;
 import de.rpgframework.shadowrun6.chargen.jfx.section.AttributeSection;
 import de.rpgframework.shadowrun6.chargen.jfx.section.BasicDataSection;
@@ -30,14 +35,25 @@ public class BasicPageController {
 	private SR6CharacterController control;
 
 	//-------------------------------------------------------------------
-	public void updateController(SR6CharacterController ctrl) {
+	public void updateController(SR6CharacterController ctrl, OptionalNodePane layout) {
 		this.control = ctrl;
 		if (secBasicData != null) secBasicData.updateController(ctrl);
 		if (secAppearance != null) secAppearance.updateController(ctrl);
 		if (secAttrib != null) secAttrib.updateController(ctrl);
 		if (secQualities != null) secQualities.updateController(ctrl);
-		if (secQualPaths != null) secQualPaths.updateController(ctrl);
+		if (secQualPaths != null) {
+			secQualPaths.updateController(ctrl);
+			secQualPaths.showHelpForProperty().addListener( (_,_,n) -> {
+				if (n!=null) {
+					layout.setOptional( new GenericDescriptionVBox( Shadowrun6Tools.requirementResolver(Locale.getDefault()),
+							Shadowrun6Tools.modificationResolver(Locale.getDefault()), n.getModifyable()));
+					layout.setTitle(n.getModifyable().getName());
+				}
+			});
+		}
 		if (secCritterPower != null) secCritterPower.updateController(ctrl);
+
+
 		refresh();
 	}
 

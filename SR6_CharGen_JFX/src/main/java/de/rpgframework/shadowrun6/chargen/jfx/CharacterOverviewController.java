@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
 
+import org.prelle.javafx.OptionalNodePane;
 import org.prelle.javafx.Tabs;
 
 import de.rpgframework.shadowrun.MagicOrResonanceType;
@@ -222,9 +223,9 @@ public class CharacterOverviewController {
 	}
 
 	//-------------------------------------------------------------------
-	public void updateController(SR6CharacterController control) {
+	public void updateController(SR6CharacterController control, OptionalNodePane layout) {
 		this.control = control;
-		if (pageBasicController != null) pageBasicController.updateController(control);
+		if (pageBasicController != null) pageBasicController.updateController(control, layout);
 		if (pageSkillsController != null) pageSkillsController.updateController(control);
 		if (pageCyberController != null) pageCyberController.updateController(control);
 		if (pageCombatController != null) pageCombatController.updateController(control);
