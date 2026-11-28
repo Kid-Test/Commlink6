@@ -73,14 +73,46 @@ public class MatrixPageController {
 
 	//-------------------------------------------------------------------
 	public void updateController(SR6CharacterController ctrl) {
+		updateController(ctrl, null);
+	}
+
+	//-------------------------------------------------------------------
+	public void updateController(SR6CharacterController ctrl, org.prelle.javafx.OptionalNodePane layout) {
 		this.control = ctrl;
 		if (secPersona != null) secPersona.updateController(ctrl);
-		if (secDevices != null) secDevices.updateController(ctrl);
-		if (secAccessories != null) secAccessories.updateController(ctrl);
-		if (secPrograms != null) secPrograms.updateController(ctrl);
-		if (secSoftware != null) secSoftware.updateController(ctrl);
+		if (secDevices != null) {
+			secDevices.updateController(ctrl);
+			secDevices.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, n));
+		}
+		if (secAccessories != null) {
+			secAccessories.updateController(ctrl);
+			secAccessories.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, n));
+		}
+		if (secPrograms != null) {
+			secPrograms.updateController(ctrl);
+			secPrograms.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, n));
+			if (secAccessories != null) {
+				secPrograms.selectedDeviceProperty().addListener((_, _, n) -> secAccessories.setDevice(n));
+			}
+		}
+		if (secSoftware != null) {
+			secSoftware.updateController(ctrl);
+			secSoftware.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, n));
+		}
 		if (secCombat != null && ctrl != null && ctrl.getModel() != null) secCombat.setData(ctrl.getModel());
 		refresh();
+	}
+
+	//-------------------------------------------------------------------
+	private void showDescription(org.prelle.javafx.OptionalNodePane layout, CarriedItem<ItemTemplate> n) {
+		if (layout == null) return;
+		if (n == null) {
+			layout.setOptional(null);
+		} else {
+			layout.setOptional(new de.rpgframework.shadowrun6.chargen.jfx.pane.CarriedItemDescriptionPane(
+					r -> de.rpgframework.shadowrun6.Shadowrun6Tools.getRequirementString(r, java.util.Locale.getDefault()), control, n));
+			layout.setTitle(n.getModifyable().getName());
+		}
 	}
 
 	//-------------------------------------------------------------------

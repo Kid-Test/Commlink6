@@ -1,9 +1,15 @@
 package de.rpgframework.shadowrun6.chargen.jfx.page;
 
 import java.lang.System.Logger;
+import java.util.Locale;
+
+import org.prelle.javafx.OptionalNodePane;
 
 import de.rpgframework.ResourceI18N;
+import de.rpgframework.jfx.GenericDescriptionVBox;
 import de.rpgframework.shadowrun.SkillType;
+import de.rpgframework.shadowrun6.SR6SkillValue;
+import de.rpgframework.shadowrun6.Shadowrun6Tools;
 import de.rpgframework.shadowrun6.chargen.charctrl.SR6CharacterController;
 import de.rpgframework.shadowrun6.chargen.jfx.SR6CharacterViewLayout;
 import de.rpgframework.shadowrun6.chargen.jfx.section.KnowledgeSkillSection;
@@ -32,10 +38,39 @@ public class SkillPageController {
 
 	//-------------------------------------------------------------------
 	public void updateController(SR6CharacterController ctrl) {
-		if (secNormal != null) secNormal.updateController(ctrl);
-		if (secKnowl != null) secKnowl.updateController(ctrl);
-		if (secLang != null) secLang.updateController(ctrl);
+		updateController(ctrl, null);
+	}
+
+	//-------------------------------------------------------------------
+	public void updateController(SR6CharacterController ctrl, OptionalNodePane layout) {
+		if (secNormal != null) {
+			secNormal.updateController(ctrl);
+			secNormal.selectedSkillProperty().addListener((_, _, n) -> showDescription(layout, n));
+		}
+		if (secKnowl != null) {
+			secKnowl.updateController(ctrl);
+			secKnowl.selectedSkillProperty().addListener((_, _, n) -> showDescription(layout, n));
+		}
+		if (secLang != null) {
+			secLang.updateController(ctrl);
+			secLang.selectedSkillProperty().addListener((_, _, n) -> showDescription(layout, n));
+		}
 		refresh();
+	}
+
+	//-------------------------------------------------------------------
+	private void showDescription(OptionalNodePane layout, SR6SkillValue n) {
+		if (layout == null) return;
+		if (n == null || n.getModifyable() == null) {
+			layout.setOptional(null);
+		} else {
+			GenericDescriptionVBox descBox = new GenericDescriptionVBox(
+					Shadowrun6Tools.requirementResolver(Locale.getDefault()),
+					Shadowrun6Tools.modificationResolver(Locale.getDefault()),
+					n.getModifyable());
+			layout.setOptional(descBox);
+			layout.setTitle(n.getModifyable().getName());
+		}
 	}
 
 	//-------------------------------------------------------------------

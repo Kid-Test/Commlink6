@@ -70,13 +70,59 @@ public class CombatPageController {
 
 	//-------------------------------------------------------------------
 	public void updateController(SR6CharacterController ctrl) {
+		updateController(ctrl, null);
+	}
+
+	//-------------------------------------------------------------------
+	public void updateController(SR6CharacterController ctrl, org.prelle.javafx.OptionalNodePane layout) {
 		if (secCombat != null) secCombat.updateController(ctrl);
-		if (secRanged != null) secRanged.updateController(ctrl);
-		if (secMelee != null) secMelee.updateController(ctrl);
-		if (secArmor != null) secArmor.updateController(ctrl);
-		if (secAmmo != null) secAmmo.updateController(ctrl);
-		if (secMartial != null) secMartial.updateController(ctrl);
+		if (secRanged != null) {
+			secRanged.updateController(ctrl);
+			secRanged.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, ctrl, n));
+		}
+		if (secMelee != null) {
+			secMelee.updateController(ctrl);
+			secMelee.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, ctrl, n));
+		}
+		if (secArmor != null) {
+			secArmor.updateController(ctrl);
+			secArmor.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, ctrl, n));
+		}
+		if (secAmmo != null) {
+			secAmmo.updateController(ctrl);
+			secAmmo.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, ctrl, n));
+		}
+		if (secMartial != null) {
+			secMartial.updateController(ctrl);
+			secMartial.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, n));
+		}
 		refresh();
+	}
+
+	//-------------------------------------------------------------------
+	private void showDescription(org.prelle.javafx.OptionalNodePane layout, SR6CharacterController ctrl, CarriedItem<ItemTemplate> n) {
+		if (layout == null) return;
+		if (n == null) {
+			layout.setOptional(null);
+		} else {
+			layout.setOptional(new de.rpgframework.shadowrun6.chargen.jfx.pane.CarriedItemDescriptionPane(
+					r -> de.rpgframework.shadowrun6.Shadowrun6Tools.getRequirementString(r, java.util.Locale.getDefault()), ctrl, n));
+			layout.setTitle(n.getModifyable().getName());
+		}
+	}
+
+	//-------------------------------------------------------------------
+	private void showDescription(org.prelle.javafx.OptionalNodePane layout, de.rpgframework.genericrpg.data.ComplexDataItemValue<?> n) {
+		if (layout == null) return;
+		if (n == null) {
+			layout.setOptional(null);
+		} else {
+			layout.setOptional(new de.rpgframework.jfx.GenericDescriptionVBox(
+					de.rpgframework.shadowrun6.Shadowrun6Tools.requirementResolver(java.util.Locale.getDefault()),
+					de.rpgframework.shadowrun6.Shadowrun6Tools.modificationResolver(java.util.Locale.getDefault()),
+					n.getResolved()));
+			layout.setTitle(n.getModifyable().getName());
+		}
 	}
 
 	//-------------------------------------------------------------------

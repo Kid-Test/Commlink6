@@ -49,11 +49,37 @@ public class VehiclesPageController {
 
 	//-------------------------------------------------------------------
 	public void updateController(SR6CharacterController ctrl) {
-		if (secVehicles != null) secVehicles.updateController(ctrl);
-		if (secDrones != null) secDrones.updateController(ctrl);
-		if (secRigging != null) secRigging.updateController(ctrl);
+		updateController(ctrl, null);
+	}
+
+	//-------------------------------------------------------------------
+	public void updateController(SR6CharacterController ctrl, org.prelle.javafx.OptionalNodePane layout) {
+		if (secVehicles != null) {
+			secVehicles.updateController(ctrl);
+			secVehicles.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, ctrl, n));
+		}
+		if (secDrones != null) {
+			secDrones.updateController(ctrl);
+			secDrones.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, ctrl, n));
+		}
+		if (secRigging != null) {
+			secRigging.updateController(ctrl);
+			secRigging.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, ctrl, n));
+		}
 		if (secSignature != null) secSignature.updateController(ctrl);
 		refresh();
+	}
+
+	//-------------------------------------------------------------------
+	private void showDescription(org.prelle.javafx.OptionalNodePane layout, SR6CharacterController ctrl, CarriedItem<ItemTemplate> n) {
+		if (layout == null) return;
+		if (n == null) {
+			layout.setOptional(null);
+		} else {
+			layout.setOptional(new de.rpgframework.shadowrun6.chargen.jfx.pane.CarriedItemDescriptionPane(
+					r -> de.rpgframework.shadowrun6.Shadowrun6Tools.getRequirementString(r, java.util.Locale.getDefault()), ctrl, n));
+			layout.setTitle(n.getModifyable().getName());
+		}
 	}
 
 	//-------------------------------------------------------------------

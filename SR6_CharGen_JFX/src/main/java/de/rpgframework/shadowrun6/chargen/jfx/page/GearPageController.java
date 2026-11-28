@@ -89,10 +89,36 @@ public class GearPageController {
 
 	//-------------------------------------------------------------------
 	public void updateController(SR6CharacterController ctrl) {
-		if (secOther != null) secOther.updateController(ctrl);
-		if (secElectro != null) secElectro.updateController(ctrl);
-		if (secAlchemical != null) secAlchemical.updateController(ctrl);
+		updateController(ctrl, null);
+	}
+
+	//-------------------------------------------------------------------
+	public void updateController(SR6CharacterController ctrl, org.prelle.javafx.OptionalNodePane layout) {
+		if (secOther != null) {
+			secOther.updateController(ctrl);
+			secOther.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, ctrl, n));
+		}
+		if (secElectro != null) {
+			secElectro.updateController(ctrl);
+			secElectro.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, ctrl, n));
+		}
+		if (secAlchemical != null) {
+			secAlchemical.updateController(ctrl);
+			secAlchemical.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, ctrl, n));
+		}
 		refresh();
+	}
+
+	//-------------------------------------------------------------------
+	private void showDescription(org.prelle.javafx.OptionalNodePane layout, SR6CharacterController ctrl, CarriedItem<ItemTemplate> n) {
+		if (layout == null) return;
+		if (n == null) {
+			layout.setOptional(null);
+		} else {
+			layout.setOptional(new de.rpgframework.shadowrun6.chargen.jfx.pane.CarriedItemDescriptionPane(
+					r -> de.rpgframework.shadowrun6.Shadowrun6Tools.getRequirementString(r, java.util.Locale.getDefault()), ctrl, n));
+			layout.setTitle(n.getModifyable().getName());
+		}
 	}
 
 	//-------------------------------------------------------------------

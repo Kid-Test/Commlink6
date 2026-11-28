@@ -23,11 +23,53 @@ public class ResonancePageController {
 
 	//-------------------------------------------------------------------
 	public void updateController(SR6CharacterController ctrl) {
-		if (secMeta != null) secMeta.updateController(ctrl);
-		if (secDataStruct != null) secDataStruct.updateController(ctrl);
-		if (secCplx != null) secCplx.updateController(ctrl);
-		if (secPrograms != null) secPrograms.updateController(ctrl);
+		updateController(ctrl, null);
+	}
+
+	//-------------------------------------------------------------------
+	public void updateController(SR6CharacterController ctrl, org.prelle.javafx.OptionalNodePane layout) {
+		if (secMeta != null) {
+			secMeta.updateController(ctrl);
+			secMeta.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, (de.rpgframework.genericrpg.data.ComplexDataItemValue<?>) n));
+		}
+		if (secDataStruct != null) {
+			secDataStruct.updateController(ctrl);
+			secDataStruct.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, (de.rpgframework.genericrpg.data.ComplexDataItemValue<?>) n));
+		}
+		if (secCplx != null) {
+			secCplx.updateController(ctrl);
+			secCplx.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, (de.rpgframework.genericrpg.data.ComplexDataItemValue<?>) n));
+		}
+		if (secPrograms != null) {
+			secPrograms.updateController(ctrl);
+			secPrograms.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, ctrl, n));
+		}
 		refresh();
+	}
+
+	//-------------------------------------------------------------------
+	private void showDescription(org.prelle.javafx.OptionalNodePane layout, SR6CharacterController ctrl, de.rpgframework.genericrpg.items.CarriedItem<de.rpgframework.shadowrun6.items.ItemTemplate> n) {
+		if (layout == null) return;
+		if (n == null) {
+			layout.setOptional(null);
+		} else {
+			layout.setOptional(new de.rpgframework.shadowrun6.chargen.jfx.pane.CarriedItemDescriptionPane(
+					r -> de.rpgframework.shadowrun6.Shadowrun6Tools.getRequirementString(r, java.util.Locale.getDefault()), ctrl, n));
+			layout.setTitle(n.getModifyable().getName());
+		}
+	}
+
+	//-------------------------------------------------------------------
+	private void showDescription(org.prelle.javafx.OptionalNodePane layout, de.rpgframework.genericrpg.data.ComplexDataItemValue<?> n) {
+		if (layout == null) return;
+		if (n == null) {
+			layout.setOptional(null);
+		} else {
+			layout.setOptional(new de.rpgframework.jfx.GenericDescriptionVBox(
+					de.rpgframework.shadowrun6.Shadowrun6Tools.requirementResolver(java.util.Locale.getDefault()),
+					de.rpgframework.shadowrun6.Shadowrun6Tools.modificationResolver(java.util.Locale.getDefault()), n.getModifyable()));
+			layout.setTitle(n.getModifyable().getName());
+		}
 	}
 
 	//-------------------------------------------------------------------

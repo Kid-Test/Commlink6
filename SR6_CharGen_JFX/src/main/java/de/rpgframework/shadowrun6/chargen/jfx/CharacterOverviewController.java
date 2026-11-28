@@ -226,15 +226,15 @@ public class CharacterOverviewController {
 	public void updateController(SR6CharacterController control, OptionalNodePane layout) {
 		this.control = control;
 		if (pageBasicController != null) pageBasicController.updateController(control, layout);
-		if (pageSkillsController != null) pageSkillsController.updateController(control);
-		if (pageCyberController != null) pageCyberController.updateController(control);
-		if (pageCombatController != null) pageCombatController.updateController(control);
-		if (pageMatrixController != null) pageMatrixController.updateController(control);
-		if (pageMagicController != null) pageMagicController.updateController(control);
-		if (pageResonanceController != null) pageResonanceController.updateController(control);
-		if (pageVehiclesController != null) pageVehiclesController.updateController(control);
-		if (pageGearController != null) pageGearController.updateController(control);
-		if (pageSocialController != null) pageSocialController.updateController(control);
+		if (pageSkillsController != null) pageSkillsController.updateController(control, layout);
+		if (pageCyberController != null) pageCyberController.updateController(control, layout);
+		if (pageCombatController != null) pageCombatController.updateController(control, layout);
+		if (pageMatrixController != null) pageMatrixController.updateController(control, layout);
+		if (pageMagicController != null) pageMagicController.updateController(control, layout);
+		if (pageResonanceController != null) pageResonanceController.updateController(control, layout);
+		if (pageVehiclesController != null) pageVehiclesController.updateController(control, layout);
+		if (pageGearController != null) pageGearController.updateController(control, layout);
+		if (pageSocialController != null) pageSocialController.updateController(control, layout);
 		if (pageRewardsController != null) {
 			pageRewardsController.updateController(control);
 			pageRewardsController.setOnChange(this::refresh);

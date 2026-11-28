@@ -40,18 +40,36 @@ public class BasicPageController {
 		if (secBasicData != null) secBasicData.updateController(ctrl);
 		if (secAppearance != null) secAppearance.updateController(ctrl);
 		if (secAttrib != null) secAttrib.updateController(ctrl);
-		if (secQualities != null) secQualities.updateController(ctrl);
-		if (secQualPaths != null) {
-			secQualPaths.updateController(ctrl);
-			secQualPaths.showHelpForProperty().addListener( (_,_,n) -> {
-				if (n!=null) {
+		if (secQualities != null) {
+			secQualities.updateController(ctrl);
+			secQualities.showHelpForProperty().addListener( (_,_,n) -> {
+				if (layout != null && n != null) {
 					layout.setOptional( new GenericDescriptionVBox( Shadowrun6Tools.requirementResolver(Locale.getDefault()),
 							Shadowrun6Tools.modificationResolver(Locale.getDefault()), n.getModifyable()));
 					layout.setTitle(n.getModifyable().getName());
 				}
 			});
 		}
-		if (secCritterPower != null) secCritterPower.updateController(ctrl);
+		if (secQualPaths != null) {
+			secQualPaths.updateController(ctrl);
+			secQualPaths.showHelpForProperty().addListener( (_,_,n) -> {
+				if (layout != null && n != null) {
+					layout.setOptional( new GenericDescriptionVBox( Shadowrun6Tools.requirementResolver(Locale.getDefault()),
+							Shadowrun6Tools.modificationResolver(Locale.getDefault()), n.getModifyable()));
+					layout.setTitle(n.getModifyable().getName());
+				}
+			});
+		}
+		if (secCritterPower != null) {
+			secCritterPower.updateController(ctrl);
+			secCritterPower.showHelpForProperty().addListener( (_,_,n) -> {
+				if (layout != null && n != null) {
+					layout.setOptional( new GenericDescriptionVBox( Shadowrun6Tools.requirementResolver(Locale.getDefault()),
+							Shadowrun6Tools.modificationResolver(Locale.getDefault()), n.getModifyable()));
+					layout.setTitle(n.getModifyable().getName());
+				}
+			});
+		}
 
 
 		refresh();

@@ -50,14 +50,61 @@ public class MagicPageController {
 
 	//-------------------------------------------------------------------
 	public void updateController(SR6CharacterController ctrl) {
+		updateController(ctrl, null);
+	}
+
+	//-------------------------------------------------------------------
+	public void updateController(SR6CharacterController ctrl, org.prelle.javafx.OptionalNodePane layout) {
 		this.control = ctrl;
 		if (secCombat != null) secCombat.updateController(ctrl);
-		if (secFoci != null) secFoci.updateController(ctrl);
-		if (secSpells != null) secSpells.updateController(ctrl);
-		if (secAdeptPowers != null) secAdeptPowers.updateController(ctrl);
-		if (secRituals != null) secRituals.updateController(ctrl);
-		if (secMeta != null) secMeta.updateController(ctrl);
+		if (secFoci != null) {
+			secFoci.updateController(ctrl);
+			secFoci.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, n));
+		}
+		if (secSpells != null) {
+			secSpells.updateController(ctrl);
+			secSpells.showHelpForProperty().addListener((_, _, n) -> {
+				if (layout != null) {
+					if (n == null) {
+						layout.setOptional(null);
+					} else {
+						de.rpgframework.shadowrun.chargen.jfx.pane.SpellDescriptionPane pane = new de.rpgframework.shadowrun.chargen.jfx.pane.SpellDescriptionPane();
+						pane.setData(n.getModifyable());
+						layout.setOptional(pane);
+						layout.setTitle(n.getModifyable().getName());
+					}
+				}
+			});
+		}
+		if (secAdeptPowers != null) {
+			secAdeptPowers.updateController(ctrl);
+			secAdeptPowers.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, n));
+		}
+		if (secRituals != null) {
+			secRituals.updateController(ctrl);
+			secRituals.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, (de.rpgframework.genericrpg.data.ComplexDataItemValue<?>) n));
+		}
+		if (secMeta != null) {
+			secMeta.updateController(ctrl);
+			secMeta.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, (de.rpgframework.genericrpg.data.ComplexDataItemValue<?>) n));
+			if (ctrl != null && ctrl.getDisciplineController() != null) {
+				secMeta.setOptionCallback(de.rpgframework.shadowrun6.chargen.jfx.SR6JFXTools.decisionCallback(ctrl.getDisciplineController()));
+			}
+		}
 		refresh();
+	}
+
+	//-------------------------------------------------------------------
+	private void showDescription(org.prelle.javafx.OptionalNodePane layout, de.rpgframework.genericrpg.data.ComplexDataItemValue<?> n) {
+		if (layout == null) return;
+		if (n == null) {
+			layout.setOptional(null);
+		} else {
+			layout.setOptional(new de.rpgframework.jfx.GenericDescriptionVBox(
+					Shadowrun6Tools.requirementResolver(Locale.getDefault()),
+					Shadowrun6Tools.modificationResolver(Locale.getDefault()), n.getModifyable()));
+			layout.setTitle(n.getModifyable().getName());
+		}
 	}
 
 	//-------------------------------------------------------------------
