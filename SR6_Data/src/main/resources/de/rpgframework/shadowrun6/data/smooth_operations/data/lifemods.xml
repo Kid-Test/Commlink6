@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lifemods>
+
+<!-- adult modules -->
+
+  <lifemod id="con_artist_apprentice" type="ADULT">
+    <choices>
+      <choice uuid="01a23b7c-055f-7025-b8fa-0e588375517d" type="ATTRIBUTE" options="AGILITY,CHARISMA,INTUITION" />
+      <choice uuid="01a23b7c-3ef7-71d6-b23e-2d503237a421" type="ATTRIBUTE" options="EDGE,MAGIC,RESONANCE" />
+      <choice uuid="01a23b7c-6517-736b-b441-f40591cf5e62" type="SKILL" options="con,stealth" />
+    </choices>
+    <modifications>
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a23b7c-055f-7025-b8fa-0e588375517d" value="1" />
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a23b7c-3ef7-71d6-b23e-2d503237a421" value="1" />
+      <valmod type="SKILL" ref="CHOICE" choice="01a23b7c-6517-736b-b441-f40591cf5e62" value="1" />
+      <valmod type="CREATION_POINTS" ref="NUYEN" value="25000" />
+      <selmod uuid="01a23b7c-9796-7221-9a3a-23f3bada6526">
+        <valmod type="SKILL" ref="language" value="1" />
+      </selmod>
+      <valmod type="CREATION_POINTS" ref="CONTACT_POINTS" value="2" />
+      <allowmod type="CONTACT_TYPES" ref="CORPORATE" />
+      <allowmod type="CONTACT_TYPES" ref="CRIMINAL" />
+      <allowmod type="CONTACT_TYPES" ref="GOVERNMENT" />
+    </modifications>
+  </lifemod>
+
+  <lifemod id="life_of_the_party" type="ADULT">
+    <choices>
+      <choice uuid="01a23b82-86de-7125-9be9-ee3a2cb0aac9" type="SKILL" options="con,influence,perception" />
+    </choices>
+    <modifications>
+      <valmod type="ATTRIBUTE" ref="CHARISMA" value="2" />
+      <selmod uuid="01a23b82-c3c7-70c9-bdf3-da879daf7d38">
+        <valmod type="ATTRIBUTE" ref="EDGE" value="1" />
+		<valmod type="CREATION_POINTS" ref="NUYEN" value="25000" />
+      </selmod>
+      <valmod type="SKILL" ref="CHOICE" choice="01a23b82-86de-7125-9be9-ee3a2cb0aac9" value="1" />
+      <valmod type="CREATION_POINTS" ref="CONTACT_POINTS" value="4" />
+      <allowmod type="CONTACT_TYPES" ref="ANY" />
+    </modifications>
+  </lifemod>
+
+  <lifemod id="negotiator" type="ADULT">
+    <choices>
+      <choice uuid="01a23b87-a902-71f9-aac0-9164b7e8dfe1" type="ATTRIBUTE" options="CHARISM,INTUITION" />
+      <choice uuid="01a23b88-0540-72b4-9ae1-2ad372771630" type="ATTRIBUTE" options="LOGIC,WILLPOWER" />
+      <choice uuid="01a23b88-554f-7321-8735-822dfc584688" type="SKILL" options="con,perception,stealth" />
+      <choice uuid="01a23b88-7c7b-7174-83fc-aba71e9f3fb6" type="SKILL" options="athletics,close_combat,exotic_weapons,firearms" />
+    </choices>
+    <modifications>
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a23b87-a902-71f9-aac0-9164b7e8dfe1" value="1" />
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a23b88-0540-72b4-9ae1-2ad372771630" value="1" />
+      <valmod type="SKILL" ref="CHOICE" choice="01a23b88-554f-7321-8735-822dfc584688" value="1" />
+      <valmod type="SKILL" ref="CHOICE" choice="01a23b88-7c7b-7174-83fc-aba71e9f3fb6" value="1" />
+      <valmod type="CREATION_POINTS" ref="CONTACT_POINTS" value="2" />
+      <allowmod type="CONTACT_TYPES" ref="ACADEMIC" />
+      <allowmod type="CONTACT_TYPES" ref="CRIMINAL" />
+      <allowmod type="CONTACT_TYPES" ref="CORPORATE" />
+      <allowmod type="CONTACT_TYPES" ref="GOVERNMENT" />
+      <allowmod type="CONTACT_TYPES" ref="MEDIA" />
+      <selmod uuid="01a23b88-a539-72c5-805e-9fd835fc9e3f">
+        <valmod type="SKILL" ref="language" value="1" />
+        <itemmod type="SKILL" ref="knowledge">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.corporate_personalities" />
+        </itemmod>
+        <itemmod type="SKILL" ref="knowledge">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.current_events" />
+        </itemmod>
+        <itemmod type="SKILL" ref="knowledge">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.megacorp_politics" />
+        </itemmod>
+      </selmod>
+    </modifications>
+  </lifemod>
+
+<!-- event modules -->  
+
+  <lifemod id="victim_of_con" type="EVENT">
+    <choices>
+      <choice uuid="01a23b8c-acf3-727e-80f7-b1d93efde1e1" type="ATTRIBUTE" options="CHARISM,INTUITION" />
+      <choice uuid="01a23b8c-d630-73d6-9979-0df100e5cedc" type="ATTRIBUTE" options="LOGIC,WILLPOWER" />
+      <choice uuid="01a23b8c-fd92-72f1-a8d7-1231dcefce99" type="SKILL" options="con,perception,stealth" />
+      <choice uuid="01a23b8d-24f2-7238-9d59-c4af52b40dab" type="SKILL" options="athletics,close_combat,exotic_weapons,firearms" />
+    </choices>
+    <modifications>
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a23b8c-acf3-727e-80f7-b1d93efde1e1" value="1" />
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a23b8c-d630-73d6-9979-0df100e5cedc" value="1" />
+      <valmod type="SKILL" ref="CHOICE" choice="01a23b8c-fd92-72f1-a8d7-1231dcefce99" value="1" />
+      <valmod type="SKILL" ref="CHOICE" choice="01a23b8d-24f2-7238-9d59-c4af52b40dab" value="1" />
+      <selmod uuid="01a23b8d-592b-710f-821d-4657a4e61ca7">
+        <valmod type="SKILL" ref="language" value="1" />
+        <itemmod type="SKILL" ref="knowledge">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.current_events" />
+        </itemmod>
+        <itemmod type="SKILL" ref="knowledge">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.espionage_techniques" />
+        </itemmod>
+        <itemmod type="SKILL" ref="knowledge">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.scams" />
+        </itemmod>
+      </selmod>
+    </modifications>
+  </lifemod>
+
+</lifemods>
