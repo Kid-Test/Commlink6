@@ -1,5 +1,7 @@
 package de.rpgframework.shadowrun6.comlink.input;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.Locale;
 
 import de.rpgframework.shadowrun6.SR6NPC;
@@ -17,9 +19,10 @@ public class NPCInputMain extends Application {
 	//-------------------------------------------------------------------
 	/**
 	 * @param args
+	 * @throws IOException 
 	 */
-	public static void main(String[] args) {
-		System.setProperty("logdir", "/home/prelle/commlink-logs");
+	public static void main(String[] args) throws IOException {
+		System.setProperty("logdir", Files.createTempDirectory("commlink-unittest").toString());
 		Locale.setDefault(Locale.ENGLISH);
 		Shadowrun6DataPlugin plugin = new Shadowrun6DataPlugin();
 		plugin.init( );
