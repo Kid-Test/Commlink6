@@ -559,12 +559,12 @@ public class Shadowrun6Tools {
 						if (valMod.getResolvedKey()!=null)
 							return RES.format("modification.forbid.skill", loc, ((SR6Skill)valMod.getResolvedKey()).getName(loc));
 						else
-							return RES.format("modification.forbid.skill_choice", loc, ((SR6Skill)valMod.getResolvedKey()).getName(loc));
+							return RES.format("modification.forbid.skill_choice", loc, valMod.getKey());
 					} else {
 						if (valMod.getResolvedKey()!=null)
 							return RES.format("modification.allow.skill", loc, ((SR6Skill)valMod.getResolvedKey()).getName(loc));
 						else
-							return RES.format("modification.allow.skill_choice", loc, ((SR6Skill)valMod.getResolvedKey()).getName(loc));
+							return RES.format("modification.allow.skill_choice", loc, valMod.getKey());
 					}
 				default:
 					logger.log(Level.WARNING, "Don't know how to display "+mod);

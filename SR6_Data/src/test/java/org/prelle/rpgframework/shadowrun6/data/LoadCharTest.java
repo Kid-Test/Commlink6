@@ -7,6 +7,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.Locale;
 import java.util.UUID;
 
@@ -32,9 +33,9 @@ public class LoadCharTest {
 
 	//-------------------------------------------------------------------
 	@BeforeClass
-	public static void beforeClass() {
+	public static void beforeClass() throws IOException {
 //		System.setProperty("logdir", "C:\\Users\\stefa");
-		System.setProperty("logdir", "/home/prelle/commlink-logs");
+		System.setProperty("logdir", Files.createTempDirectory("commlink-unittest").toString());
 		Locale.setDefault(Locale.GERMAN);
 		Shadowrun6DataPlugin plugin = new Shadowrun6DataPlugin();
 		plugin.init( );

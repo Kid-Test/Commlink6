@@ -49,6 +49,8 @@ Thumbs.db
 *.mov
 *.wmv
 *.jar
+*.md
 
 /.settings/
 /.claude/
+/SR6_Foundry_VTT/
