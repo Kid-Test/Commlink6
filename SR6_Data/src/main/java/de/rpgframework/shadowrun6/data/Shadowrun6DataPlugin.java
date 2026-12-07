@@ -1059,6 +1059,8 @@ public class Shadowrun6DataPlugin  {
 		logger.log(Level.DEBUG, "Loaded {0} edge actions 'Smooth Operations'", list.size());
 		list = Shadowrun6Core.loadDataItems(ItemEnhancementList.class, SR6ItemEnhancement.class, set, clazz,"smooth_operations/data/weapon_modifications.xml");
 		logger.log(Level.DEBUG, "Loaded "+list.size()+" weapon modifications");
+		list = Shadowrun6Core.loadDataItems(LifepathModuleList.class, LifepathModule.class, set, clazz,"smooth_operations/data/lifemods.xml");
+		logger.log(Level.WARNING, "Loaded "+list.size()+" lifepath modules");
 
 //		System.exit(1);
 	}
