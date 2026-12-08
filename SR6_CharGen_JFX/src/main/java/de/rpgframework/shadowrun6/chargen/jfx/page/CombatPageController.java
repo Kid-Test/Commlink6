@@ -31,6 +31,7 @@ public class CombatPageController {
 	@FXML private GearSection secArmor;
 	@FXML private GearSection secAmmo;
 	@FXML private MartialArtsSection secMartial;
+	@FXML private GearSection secDrugs;
 
 	//-------------------------------------------------------------------
 	@FXML
@@ -66,6 +67,13 @@ public class CombatPageController {
 			secAmmo.setTitle(ResourceI18N.get(SR6CharacterViewLayout.UI, "page.combat.section.ammo"));
 			secAmmo.setFilter(CarryMode.CARRIED, selectFilter, showFilter);
 		}
+		// Drugs
+		if (secDrugs!= null) {
+			Predicate<ItemTemplate> accSelect = new ItemTypeFilter(CarryMode.CARRIED, ItemType.BIOLOGY, ItemType.CHEMICALS);
+			Predicate<CarriedItem<ItemTemplate>> accShow = new CarriedItemItemTypeFilter(CarryMode.CARRIED, ItemType.BIOLOGY, ItemType.CHEMICALS);
+			secDrugs.setTitle(ResourceI18N.get(SR6CharacterViewLayout.UI, "page.combat.section.drugs"));
+			secDrugs.setFilter(CarryMode.CARRIED, accSelect, accShow);
+		}
 	}
 
 	//-------------------------------------------------------------------
@@ -95,6 +103,10 @@ public class CombatPageController {
 		if (secMartial != null) {
 			secMartial.updateController(ctrl);
 			secMartial.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, n));
+		}
+		if (secDrugs != null) {
+			secDrugs.updateController(ctrl);
+			secDrugs.showHelpForProperty().addListener((_, _, n) -> showDescription(layout, ctrl, n));
 		}
 		refresh();
 	}
@@ -133,6 +145,7 @@ public class CombatPageController {
 		if (secArmor != null) secArmor.refresh();
 		if (secAmmo != null) secAmmo.refresh();
 		if (secMartial != null) secMartial.refresh();
+		if (secDrugs!= null) secDrugs.refresh();
 	}
 
 }

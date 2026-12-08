@@ -11,18 +11,18 @@
 
 <GridPane id="gridSocial" hgap="20.0" vgap="20.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.rpgframework.shadowrun6.chargen.jfx.page.SocialPageController">
    <columnConstraints>
-      <ColumnConstraints hgrow="SOMETIMES" minWidth="400.0" percentWidth="60.0" />
-      <ColumnConstraints hgrow="SOMETIMES" minWidth="300.0" percentWidth="40.0" />
+      <ColumnConstraints hgrow="SOMETIMES" minWidth="300.0" percentWidth="33.0" />
+      <ColumnConstraints hgrow="SOMETIMES" minWidth="300.0" percentWidth="33.0" />
    </columnConstraints>
    <rowConstraints>
-      <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+      <RowConstraints minHeight="10.0" maxHeight="500" vgrow="ALWAYS" />
    </rowConstraints>
    <children>
       <SR6ContactSection fx:id="secContacts" />
       <VBox spacing="20.0" GridPane.columnIndex="1">
          <children>
             <SR6SINSection fx:id="secSINs" />
-            <SR6LifestyleSection fx:id="secLifestyles" />
+            <SR6LifestyleSection fx:id="secLifestyles" maxHeight="200"  />
          </children>
       </VBox>
    </children>

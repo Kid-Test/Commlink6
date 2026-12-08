@@ -60,8 +60,8 @@ public class MatrixPageController {
 
 		// Accessories
 		if (secAccessories != null) {
-			Predicate<ItemTemplate> accSelect = new ItemTypeFilter(CarryMode.CARRIED, ItemType.SURVIVAL, ItemType.BIOLOGY);
-			Predicate<CarriedItem<ItemTemplate>> accShow = new CarriedItemItemTypeFilter(CarryMode.CARRIED, ItemType.SURVIVAL, ItemType.BIOLOGY);
+			Predicate<ItemTemplate> accSelect = new ItemTypeFilter(CarryMode.CARRIED, ItemType.ELECTRONICS);
+			Predicate<CarriedItem<ItemTemplate>> accShow = new CarriedItemItemTypeFilter(CarryMode.CARRIED, ItemType.ELECTRONICS);
 			secAccessories.setTitle(ResourceI18N.get(SR6CharacterViewLayout.UI, "page.matrix.section.accessories"));
 			secAccessories.setFilter(CarryMode.CARRIED, accSelect, accShow);
 		}

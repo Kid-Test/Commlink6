@@ -23,6 +23,7 @@
    <children>
       <CombatSection fx:id="secCombat" GridPane.columnSpan="2" />
       <MartialArtsSection fx:id="secMartial" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+      <GearSection fx:id="secDrugs" GridPane.columnIndex="3"  />
       <GearSection fx:id="secRanged" GridPane.rowIndex="1" />
       <GearSection fx:id="secMelee" GridPane.columnIndex="1" GridPane.rowIndex="1" />
       <GearSection fx:id="secArmor" GridPane.columnIndex="2" GridPane.rowIndex="1" />
