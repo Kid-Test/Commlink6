@@ -1,0 +1,110 @@
+/*
+ * Theme "classic-light" - Light variant of the Classic Commlink 6 look
+ * using the bright Seattle_CRB2 background.
+ */
+@import "classic.css";
+
+.root {
+	/* --- Level 2: generic (-jfxe-) --------------------------------- */
+
+	/* Surfaces */
+	-jfxe-window:                  #f2f4f7;
+	-jfxe-surface:                 rgba(255,255,255,0.82);
+	-jfxe-surface-alt:             #e6e9ee;
+	-jfxe-surface-overlay:         rgba(255,255,255,0.92);
+	-jfxe-surface-inverse:         #202024;
+	-jfxe-scrim:                   rgba(245,247,250,0.85);
+	-jfxe-backplane-color:         rgba(238,241,245,0.88);
+
+	/* Borders and edges */
+	-jfxe-border:                  #b8c0cc;
+	-jfxe-border-strong:           #6b7480;
+	-jfxe-edge-light:              rgba(255,255,255,0.8);
+	-jfxe-edge-dark:               rgba(0,0,0,0.2);
+
+	/* Text */
+	-jfxe-text:                    #181c22;
+	-jfxe-text-secondary:          #525c6a;
+	-jfxe-text-heading:            #10141a;
+	-jfxe-text-on-backplane-color: #181c22;
+	-jfxe-text-on-accent:          #ffffff;
+
+	/* Brand */
+	-jfxe-primary:                 derive(#4CD7F6, -20%);
+	-jfxe-accent:                  #b83888;
+	-jfxe-complementary:           #5d52e0;
+	-jfxe-highlight:               #c44895;
+	-jfxe-focus:                   #e8623a;
+
+	/* States */
+	-jfxe-hover:                   rgba(0,0,0,0.06);
+	-jfxe-pressed:                 rgba(0,0,0,0.12);
+	-jfxe-selected:                rgba(196,72,149,0.18);
+	-jfxe-text-on-selected:        -jfxe-text;
+
+	/* Messages */
+	-jfxe-positive:                #1f8a4c;
+	-jfxe-negative:                #c62828;
+	-jfxe-warning:                 #b86b00;
+	-jfxe-info:                    -jfxe-text;
+	-jfxe-recommendation:          #5d52e0;
+
+	/* Classic family tokens */
+	-classic-panel-bg:             rgba(255,255,255,0.58);
+	-classic-nav-bg:               rgba(240,242,246,0.92);
+	-classic-hello-bg:             rgba(255,255,255,0.78);
+	-classic-list-selected:        rgba(196,72,149,0.18);
+	-classic-optional-bg:          rgba(224, 233, 243, 0.92);
+	-classic-optional-border:      rgba(93, 82, 224, 0.30);
+
+	/* --- Level 3: Shadowrun (-sr-) --------------------------------- */
+	-sr-physical:                  #c44895;
+	-sr-mental:                    #0099b8;
+	-sr-special:                   #5d52e0;
+	-sr-social:                    #b88a14;
+	-sr-matrix:                    #239148;
+	-sr-essence:                   #5d52e0;
+	-sr-essence-hole:              rgba(70,85,105,0.15);
+	-sr-damage-physical:           #c62828;
+	-sr-damage-stun:               #b86b00;
+	-sr-damage-overflow:           #303640;
+	-sr-augmented:                 #4d8f1c;
+	-sr-dial-face:                 #f2f4f7;
+	-sr-dial-text:                 #181c22;
+	-sr-quality-positive:          #1f8a4c;
+	-sr-quality-negative:          #c44895;
+	-sr-chart-grid:                -jfxe-border-strong;
+	-sr-diagram-line:              rgba(60,70,85,0.6);
+	-sr-diagram-node:              rgba(196,72,149,0.22);
+	-sr-diagram-hover:             #c44895;
+
+	/* --- Level 1: Modena ------------------------------------------- */
+	-fx-base:                      #f5f6f8;
+	-fx-background:                #ffffff;
+	-fx-control-inner-background:  #ffffff;
+	-fx-text-base-color:           -jfxe-text;
+	-fx-text-background-color:     -jfxe-text;
+	-fx-text-inner-color:          -jfxe-text;
+	-fx-selection-bar:             rgba(196,72,149,0.22);
+	-fx-selection-bar-non-focused: rgba(0,0,0,0.08);
+	-fx-hover-base:                #eaedf2;
+	-fx-pressed-base:              #dce0e8;
+}
+
+.character-view-layout {
+	-fx-background-image: url(Seattle_CRB2.jpg);
+}
+
+.app-layout {
+	-fx-background-color: #f2f4f7;
+	-fx-background-image: url(ChapterIntroBG_light.jpg);
+}
+
+#acccount-page {
+	-fx-background-image: url(Seattle_CRB2.jpg);
+}
+
+.section {
+	-fx-border-color: rgba(120,132,148,0.65), transparent;
+	-fx-effect: dropshadow(gaussian, rgba(20,30,45,0.12), 10, 0, 0, 3);
+}

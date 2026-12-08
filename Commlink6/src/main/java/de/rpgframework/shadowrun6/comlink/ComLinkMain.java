@@ -35,6 +35,8 @@ import de.rpgframework.eden.client.jfx.EdenSettings;
 import de.rpgframework.eden.client.jfx.PDFPage;
 import de.rpgframework.genericrpg.export.ExportPluginRegistry;
 import de.rpgframework.jfx.attach.PDFViewerConfig;
+import de.rpgframework.shadowrun.chargen.jfx.theme.ShadowrunThemes;
+import de.rpgframework.shadowrun.chargen.jfx.theme.ThemeSwitcher;
 import de.rpgframework.shadowrun6.Shadowrun6Character;
 import de.rpgframework.shadowrun6.Shadowrun6Core;
 import de.rpgframework.shadowrun6.Shadowrun6Tools;
@@ -43,12 +45,19 @@ import de.rpgframework.shadowrun6.comlink.pages.AboutPage;
 import de.rpgframework.shadowrun6.comlink.pages.LibraryPage;
 import de.rpgframework.shadowrun6.export.fvtt.SR6FoundryExportPlugin;
 import de.rpgframework.shadowrun6.export.json.SR6JSONExportPlugin;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HeaderBar;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 
 public class ComLinkMain extends EdenClientApplication {
@@ -193,6 +202,8 @@ public class ComLinkMain extends EdenClientApplication {
     	int minHeight = Math.min( (int)Screen.getPrimary().getVisualBounds().getHeight(), 650);
 		stage.setMinWidth(minWidth);
 		stage.setMinHeight(minHeight);
+		// Own title bar with the theme switcher, see installHeaderBar()
+		stage.initStyle(StageStyle.EXTENDED);
 		try {
 			super.start(stage);
 		} catch (Exception e) {
@@ -200,20 +211,52 @@ public class ComLinkMain extends EdenClientApplication {
 			e.printStackTrace();
 		}
 		ResponsiveControlManager.setBreakpoints(1400, 1800);
-		setStyle(stage.getScene(), FlexibleApplication.DARK_STYLE);
-        stage.getScene().getStylesheets().add(de.rpgframework.jfx.Constants.class.getResource("css/rpgframework.css").toExternalForm());
-        stage.getScene().getStylesheets().add(getClass().getResource("styles.css").toExternalForm());
+		stage.getScene().getStylesheets().add(de.rpgframework.jfx.Constants.class.getResource("css/rpgframework.css").toExternalForm());
+		stage.getScene().getStylesheets().add(getClass().getResource("styles.css").toExternalForm());
+		Commlink6Themes.registerDefaults();
+		// Last, so that the theme stylesheet comes after everything added above
+		ShadowrunThemes.apply(stage.getScene(), Commlink6Themes.savedOrDefault());
+		installHeaderBar(stage.getScene());
 
-        PDFViewerConfig.setPDFPathResolver( (id,lang) -> getPDFPathFor(RoleplayingSystem.SHADOWRUN6,id,lang));
-        PDFViewerConfig.setEnabled( super.isPDFEnabled());
+		PDFViewerConfig.setPDFPathResolver( (id,lang) -> getPDFPathFor(RoleplayingSystem.SHADOWRUN6,id,lang));
+		PDFViewerConfig.setEnabled( super.isPDFEnabled());
 
-        getAppLayout().visibleProperty().addListener( (ov,o,n) -> {
-        	logger.log(Level.INFO, "Visibility changed to "+n+"-------------------");
-            ResponsiveControlManager.initialize(getAppLayout());
-        });
+		getAppLayout().visibleProperty().addListener( (ov,o,n) -> {
+			logger.log(Level.INFO, "Visibility changed to "+n+"-------------------");
+			ResponsiveControlManager.initialize(getAppLayout());
+		});
 		logger.log(Level.INFO, "LEAVE start (thread {0})", Thread.currentThread());
 		
-    }
+	}
+
+	//-------------------------------------------------------------------
+	/**
+	 * Puts a header bar above the existing scene content. With
+	 * StageStyle.EXTENDED it replaces the title bar of the window and hosts
+	 * the window buttons; the theme switcher sits next to them.
+	 */
+	private void installHeaderBar(Scene scene) {
+		Label title = new Label("CommLink 6");
+		title.getStyleClass().add("app-header-title");
+		HeaderBar.setAlignment(title, Pos.CENTER_LEFT);
+		HeaderBar.setMargin(title, new Insets(0, 0, 0, 12));
+
+		ThemeSwitcher switcher = new ThemeSwitcher();
+		switcher.setOnThemeChanged(Commlink6Themes::saveChoice);
+		HeaderBar.setAlignment(switcher, Pos.CENTER_RIGHT);
+		HeaderBar.setMargin(switcher, new Insets(0, 8, 0, 8));
+
+		HeaderBar headerBar = new HeaderBar();
+		headerBar.getStyleClass().add("app-header-bar");
+		headerBar.setLeft(title);
+		headerBar.setRight(switcher);
+
+		Parent content = scene.getRoot();
+		BorderPane root = new BorderPane();
+		scene.setRoot(root);
+		root.setTop(headerBar);
+		root.setCenter(content);
+	}
 
 	//-------------------------------------------------------------------
 	/**

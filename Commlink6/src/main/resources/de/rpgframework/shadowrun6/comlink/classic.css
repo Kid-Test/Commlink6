@@ -1,0 +1,96 @@
+/*
+ * Shared layout and surface rules of the "classic" theme family in Commlink 6.
+ * Imported by theme-classic-dark.css and theme-classic-light.css, which assign
+ * the color tokens and background images.
+ */
+
+.character-view-layout {
+	-fx-background-repeat: no-repeat;
+	-fx-background-position: center;
+	-fx-background-size: cover;
+}
+
+.character-sheet,
+.charview-page {
+	-fx-background-color: transparent;
+}
+
+.app-layout {
+	-fx-background-position: center;
+	-fx-background-size: cover;
+	-fx-background-repeat: no-repeat;
+}
+
+#acccount-page {
+	-fx-background-repeat: no-repeat;
+	-fx-background-position: center;
+	-fx-background-size: cover;
+}
+
+.backdrop {
+	-fx-background-color: transparent;
+}
+.backdrop.backdrop-content-pane {
+	-fx-background-color: -classic-panel-bg;
+}
+.backdrop-front {
+	-fx-background-color: transparent;
+	-fx-background-size: cover;
+	-fx-background-radius: 16px 16px 0 0;
+	-fx-border-radius: 16px 16px 0 0;
+	-fx-padding: 0 1em 0 1em;
+}
+.backdrop-front-uplift {
+	-fx-background-color: -fx-base;
+}
+.backdrop-back {
+	-fx-background-color: transparent;
+}
+.backdrop-back-content {
+	-fx-background-color: transparent;
+}
+.backdrop-back-header {
+	-fx-background-color: transparent;
+}
+.section .backdrop-front {
+	-fx-alignment: top-left;
+}
+
+.navigation-pane-vertical {
+	-fx-background-color: -classic-nav-bg;
+}
+
+.hello {
+	-fx-background-color: -classic-hello-bg;
+	-fx-pref-width: 30em;
+}
+
+.list-section .list-view .list-cell:selected {
+	-fx-background-color: -classic-list-selected;
+}
+
+.section .backdrop-back-header {
+	-fx-padding: 0.35em 0.7em 0.15em 0.7em;
+}
+
+.optional-node {
+	-fx-background-color: -classic-optional-bg;
+	-fx-background-radius: 1em;
+	-fx-border-color: -classic-optional-border;
+	-fx-border-width: 1.5px;
+	-fx-border-radius: 1em;
+	-fx-padding: 0.85em;
+}
+.optional-node .scroll-pane {
+	-fx-background-color: transparent;
+}
+
+.combo-box:disabled,
+.combo-box-base:disabled,
+.text-input:disabled {
+	-fx-opacity: 0.75;
+}
+.combo-box:disabled > .list-cell,
+.combo-box-base:disabled > .list-cell {
+	-fx-opacity: 1.0;
+}
