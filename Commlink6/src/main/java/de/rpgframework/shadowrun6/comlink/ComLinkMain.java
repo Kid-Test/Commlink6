@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.prelle.javafx.BitmapIcon;
@@ -29,12 +30,16 @@ import de.rpgframework.character.CharacterIOException;
 import de.rpgframework.character.CharacterProviderLoader;
 import de.rpgframework.core.RoleplayingSystem;
 import de.rpgframework.core.StartupStep;
+import de.rpgframework.eden.api.EdenFeatures;
+import de.rpgframework.eden.client.EntitlementManager;
 import de.rpgframework.eden.client.jfx.AccountPage;
 import de.rpgframework.eden.client.jfx.EdenClientApplication;
 import de.rpgframework.eden.client.jfx.EdenSettings;
 import de.rpgframework.eden.client.jfx.PDFPage;
 import de.rpgframework.genericrpg.export.ExportPluginRegistry;
+import de.rpgframework.jfx.HostServicesProvider;
 import de.rpgframework.jfx.attach.PDFViewerConfig;
+import de.rpgframework.shadowrun.chargen.jfx.theme.ShadowrunTheme;
 import de.rpgframework.shadowrun.chargen.jfx.theme.ShadowrunThemes;
 import de.rpgframework.shadowrun.chargen.jfx.theme.ThemeSwitcher;
 import de.rpgframework.shadowrun6.Shadowrun6Character;
@@ -65,6 +70,8 @@ public class ComLinkMain extends EdenClientApplication {
 	public final static ResourceBundle RES = ResourceBundle.getBundle(ComLinkMain.class.getName(), ComLinkMain.class.getModule());
 
 	static PrintWriter out;
+	private Scene mainScene;
+	private ThemeSwitcher themeSwitcher;
 
 	//-------------------------------------------------------------------
     public static void main(String[] args) {
@@ -119,6 +126,9 @@ public class ComLinkMain extends EdenClientApplication {
 				System.out.println("Already initialized");
 				return;
 			}
+			if (EdenSettings.logDir == null) {
+				EdenSettings.setupDirectories("CommLink6");
+			}
 			Path logDir = EdenSettings.logDir; //home.resolve("commlink-logs");
 			System.setProperty("logdir", logDir.toAbsolutePath().toString());
 			System.out.println("ComLinkMain: Log directory = " + logDir.toAbsolutePath().toString());
@@ -145,6 +155,12 @@ public class ComLinkMain extends EdenClientApplication {
 			System.out.println("ComLinkMain: LEAVE checkInit");
 			logger.log(Level.INFO, "LEAVE checkInit");
 		}
+	}
+
+	// ---
+	@Override
+	public Set<String> getSupportedEdenFeatures() {
+		return Set.of(EdenFeatures.STYLES_EXTRA);
 	}
 
 	//-------------------------------------------------------------------
@@ -184,6 +200,7 @@ public class ComLinkMain extends EdenClientApplication {
      */
 	@Override
     public void start(Stage stage) throws Exception {
+		HostServicesProvider.INSTANCE.init(getHostServices());
 		// Set icons
 		List<String> sizes = List.of("032", "064", "128", "192", "512");
 		List<Image> images = sizes.stream()
@@ -211,12 +228,14 @@ public class ComLinkMain extends EdenClientApplication {
 			e.printStackTrace();
 		}
 		ResponsiveControlManager.setBreakpoints(1400, 1800);
-		stage.getScene().getStylesheets().add(de.rpgframework.jfx.Constants.class.getResource("css/rpgframework.css").toExternalForm());
-		stage.getScene().getStylesheets().add(getClass().getResource("styles.css").toExternalForm());
+		mainScene = stage.getScene();
+		mainScene.getStylesheets().add(de.rpgframework.jfx.Constants.class.getResource("css/rpgframework.css").toExternalForm());
+		mainScene.getStylesheets().add(getClass().getResource("styles.css").toExternalForm());
 		Commlink6Themes.registerDefaults();
+		applyThemeEntitlements(hasFeature(EdenFeatures.STYLES_EXTRA));
 		// Last, so that the theme stylesheet comes after everything added above
-		ShadowrunThemes.apply(stage.getScene(), Commlink6Themes.savedOrDefault());
-		installHeaderBar(stage.getScene());
+		ShadowrunThemes.apply(mainScene, Commlink6Themes.savedOrDefault());
+		installHeaderBar(mainScene);
 
 		PDFViewerConfig.setPDFPathResolver( (id,lang) -> getPDFPathFor(RoleplayingSystem.SHADOWRUN6,id,lang));
 		PDFViewerConfig.setEnabled( super.isPDFEnabled());
@@ -229,7 +248,42 @@ public class ComLinkMain extends EdenClientApplication {
 		
 	}
 
-	//-------------------------------------------------------------------
+	// ---
+	@Override
+	protected void onEntitlementsChanged(EntitlementManager entitlements) {
+		boolean extraThemes = entitlements != null && entitlements.hasFeature(EdenFeatures.STYLES_EXTRA);
+		logger.log(Level.INFO, "Eden entitlements updated: styles.extra={0}", extraThemes);
+		applyThemeEntitlements(extraThemes);
+	}
+
+	// ---
+	private void applyThemeEntitlements(boolean extraThemesUnlocked) {
+		Commlink6Themes.setExtraThemesEnabled(extraThemesUnlocked);
+		if (mainScene != null) {
+			if (extraThemesUnlocked) {
+				Commlink6Themes.savedChoice().ifPresent(saved -> {
+					ShadowrunTheme active = ShadowrunThemes.current(mainScene).orElse(null);
+					if (!saved.equals(active)) {
+						ShadowrunThemes.apply(mainScene, saved);
+					}
+				});
+			} else {
+				ShadowrunThemes.current(mainScene)
+						.filter(active -> ShadowrunThemes.byId(active.id()).isEmpty())
+						.ifPresent(unentitled -> {
+							logger.log(Level.INFO,
+									"Theme {0} requires Patreon supporter entitlement - falling back to {1}",
+									unentitled.id(), ShadowrunThemes.defaultTheme().id());
+							ShadowrunThemes.apply(mainScene, ShadowrunThemes.defaultTheme());
+						});
+			}
+		}
+		if (themeSwitcher != null) {
+			themeSwitcher.refresh();
+		}
+	}
+
+	// ---
 	/**
 	 * Puts a header bar above the existing scene content. With
 	 * StageStyle.EXTENDED it replaces the title bar of the window and hosts
@@ -241,15 +295,15 @@ public class ComLinkMain extends EdenClientApplication {
 		HeaderBar.setAlignment(title, Pos.CENTER_LEFT);
 		HeaderBar.setMargin(title, new Insets(0, 0, 0, 12));
 
-		ThemeSwitcher switcher = new ThemeSwitcher();
-		switcher.setOnThemeChanged(Commlink6Themes::saveChoice);
-		HeaderBar.setAlignment(switcher, Pos.CENTER_RIGHT);
-		HeaderBar.setMargin(switcher, new Insets(0, 8, 0, 8));
+		themeSwitcher = new ThemeSwitcher();
+		themeSwitcher.setOnThemeChanged(Commlink6Themes::saveChoice);
+		HeaderBar.setAlignment(themeSwitcher, Pos.CENTER_RIGHT);
+		HeaderBar.setMargin(themeSwitcher, new Insets(0, 8, 0, 8));
 
 		HeaderBar headerBar = new HeaderBar();
 		headerBar.getStyleClass().add("app-header-bar");
 		headerBar.setLeft(title);
-		headerBar.setRight(switcher);
+		headerBar.setRight(themeSwitcher);
 
 		Parent content = scene.getRoot();
 		BorderPane root = new BorderPane();
@@ -348,7 +402,7 @@ public class ComLinkMain extends EdenClientApplication {
 		navigAbout  .setId("navig-about");
 		navigAccount.setId("navig-account");
 
-		drawer.getItems().addAll(navigChars, navigLookup, navigAbout);
+		drawer.getItems().addAll(navigChars, navigLookup, navigAccount, navigAbout);
 //		if (!Platform.isDesktop() || !PDFViewerServiceFactory.create().isPresent()) {
 //			drawer.getItems().remove(navigPDF);
 //		}

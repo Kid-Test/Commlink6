@@ -24,8 +24,10 @@
 				<include>org.prelle:javafx-extensions</include>
 				<include>org.prelle:simple-persist</include>
 				<include>de.rpgframework:attach-pdf</include>
+				<include>de.rpgframework:eden-api</include>
+				<include>de.rpgframework:eden-crypto</include>
 				<include>de.rpgframework:eden-client</include>
-				<include>de.rpgframework:eden-client-jfx</include>
+				<include>de.rpgframework:chargen-app</include>
 				<include>de.rpgframework:rpgframework-core</include>
 				<include>de.rpgframework:rpgframework-rules</include>
 				<include>de.rpgframework:rpgframework-javafx</include>

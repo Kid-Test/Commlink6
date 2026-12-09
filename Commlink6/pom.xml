@@ -124,20 +124,15 @@
 				</exclusion>
 			</exclusions>
 		</dependency>
-      <dependency>
-         <groupId>de.rpgframework</groupId>
-         <artifactId>eden-api</artifactId>
-         <version>0.1.0</version>
-      </dependency>
 		<dependency>
 			<groupId>de.rpgframework</groupId>
 			<artifactId>eden-client</artifactId>
-			<version>0.1.0</version>
+			<version>2.0.0-SNAPSHOT</version>
 		</dependency>
 		<dependency>
 			<groupId>de.rpgframework</groupId>
-         <artifactId>eden-client-jfx</artifactId>
-         <version>0.5.0-SNAPSHOT</version>
+			<artifactId>chargen-app</artifactId>
+			<version>${rpgfw.version}</version>
 		</dependency>
       <dependency>
         <groupId>org.prelle</groupId>
@@ -265,8 +260,9 @@
 						<exclude>org.prelle:javafx-extensions</exclude>
 						<exclude>org.prelle:simple-persist</exclude>
 						<exclude>de.rpgframework:eden-api</exclude>
+						<exclude>de.rpgframework:eden-crypto</exclude>
 						<exclude>de.rpgframework:eden-client</exclude>
-						<exclude>de.rpgframework:eden-client-jfx</exclude>
+						<exclude>de.rpgframework:chargen-app</exclude>
 						<exclude>de.rpgframework:rpgframework-core</exclude>
 						<exclude>de.rpgframework:rpgframework-rules</exclude>
 						<exclude>de.rpgframework:rpgframework-javafx</exclude>
