@@ -189,6 +189,25 @@
       </dependency>
 	</dependencies>
 
+	<profiles>
+		<profile>
+			<id>patreon</id>
+			<activation>
+				<file>
+					<exists>${user.home}/.m2/repository/de/rpgframework/commlink6-patreon/2.0.0-SNAPSHOT/commlink6-patreon-2.0.0-SNAPSHOT.jar</exists>
+				</file>
+			</activation>
+			<dependencies>
+				<dependency>
+					<groupId>de.rpgframework</groupId>
+					<artifactId>commlink6-patreon</artifactId>
+					<version>${project.version}</version>
+					<optional>true</optional>
+				</dependency>
+			</dependencies>
+		</profile>
+	</profiles>
+
 	<build>
 		<plugins>
 

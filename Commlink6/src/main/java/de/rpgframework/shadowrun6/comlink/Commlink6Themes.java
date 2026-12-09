@@ -2,20 +2,24 @@ package de.rpgframework.shadowrun6.comlink;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.ServiceLoader;
 import java.util.prefs.Preferences;
 
 import de.rpgframework.shadowrun.chargen.jfx.theme.ShadowrunTheme;
 import de.rpgframework.shadowrun.chargen.jfx.theme.ShadowrunThemes;
+import de.rpgframework.shadowrun6.chargen.jfx.theme.SR6ThemeProvider;
 
 /**
  * Built-in UI themes for Commlink 6.
  * <p>
  * Configures {@link ShadowrunThemes} so that Classic (dark/light) is always
  * available offline (with {@link #CLASSIC_DARK} as the default theme), while
- * the Neumorphism (light/dark) family can be unlocked dynamically for Patreon
- * supporters ({@code styles.extra}).
+ * the Neumorphism (light/dark) family and any Shadowrun 6 Patreon plugin themes
+ * discovered via {@link SR6ThemeProvider} can be unlocked dynamically for
+ * Patreon supporters ({@code styles.extra}).
  */
 public final class Commlink6Themes {
 
@@ -34,13 +38,47 @@ public final class Commlink6Themes {
 			Commlink6Themes.class.getResource("theme-classic-light.css").toExternalForm(),
 			false);
 
-	/** Additional themes unlocked by the Patreon {@code styles.extra} entitlement */
+	/** Built-in additional themes unlocked by the Patreon {@code styles.extra} entitlement */
 	public static final List<ShadowrunTheme> PATREON_EXTRA_THEMES = List.of(
 			ShadowrunTheme.NEU_LIGHT,
 			ShadowrunTheme.NEU_DARK);
 
+	private static volatile List<ShadowrunTheme> discoveredPatreonThemes;
+
 	// ---
 	private Commlink6Themes() {
+	}
+
+	// ---
+	/**
+	 * @return All Patreon extra themes: built-in Neumorphism plus any themes
+	 *         contributed by optional {@link SR6ThemeProvider} plugins
+	 */
+	public static List<ShadowrunTheme> patreonExtraThemes() {
+		List<ShadowrunTheme> cached = discoveredPatreonThemes;
+		if (cached != null) {
+			return cached;
+		}
+		List<ShadowrunTheme> all = new ArrayList<>(PATREON_EXTRA_THEMES);
+		for (SR6ThemeProvider provider : ServiceLoader.load(SR6ThemeProvider.class)) {
+			try {
+				List<ShadowrunTheme> supplied = provider.getPatreonThemes();
+				if (supplied != null) {
+					for (ShadowrunTheme theme : supplied) {
+						if (theme != null && all.stream().noneMatch(t -> t.id().equals(theme.id()))) {
+							all.add(theme);
+							logger.log(Level.INFO, "Discovered SR6 Patreon theme plugin: {0} ({1})",
+									theme.id(), provider.getClass().getName());
+						}
+					}
+				}
+			} catch (RuntimeException e) {
+				logger.log(Level.WARNING, "Failed loading SR6 themes from " + provider.getClass().getName(), e);
+			}
+		}
+		cached = List.copyOf(all);
+		discoveredPatreonThemes = cached;
+		return cached;
 	}
 
 	// ---
@@ -62,13 +100,14 @@ public final class Commlink6Themes {
 	// ---
 	/**
 	 * Registers or unregisters Commlink 6's Patreon extra themes (Neumorphism
-	 * light &amp; dark).
+	 * light &amp; dark, plus any themes supplied by {@link SR6ThemeProvider}).
 	 */
 	public static void setExtraThemesEnabled(boolean enabled) {
+		List<ShadowrunTheme> extras = patreonExtraThemes();
 		if (enabled) {
-			PATREON_EXTRA_THEMES.forEach(ShadowrunThemes::register);
+			extras.forEach(ShadowrunThemes::register);
 		} else {
-			PATREON_EXTRA_THEMES.forEach(theme -> ShadowrunThemes.unregister(theme.id()));
+			extras.forEach(theme -> ShadowrunThemes.unregister(theme.id()));
 		}
 	}
 
