@@ -36,6 +36,7 @@
 		<module>SR6_CharGen_JFX</module>
 		<module>SR6_Export_JSON</module>
 		<module>SR6_Export_FVTT</module>
+		<module>SR6_EdenAdapter</module>
 		<module>Commlink6</module>
 	</modules>
 

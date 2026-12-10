@@ -1,5 +1,6 @@
 package de.rpgframework.shadowrun6.comlink;
 
+import de.rpgframework.genericrpg.data.LoadCustomDataStep;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -38,6 +39,7 @@ import de.rpgframework.eden.client.jfx.EdenSettings;
 import de.rpgframework.eden.client.jfx.PDFPage;
 import de.rpgframework.genericrpg.export.ExportPluginRegistry;
 import de.rpgframework.jfx.HostServicesProvider;
+import de.rpgframework.jfx.customdata.CustomDataPage;
 import de.rpgframework.jfx.attach.PDFViewerConfig;
 import de.rpgframework.shadowrun.chargen.jfx.theme.ShadowrunTheme;
 import de.rpgframework.shadowrun.chargen.jfx.theme.ShadowrunThemes;
@@ -46,6 +48,7 @@ import de.rpgframework.shadowrun6.Shadowrun6Character;
 import de.rpgframework.shadowrun6.Shadowrun6Core;
 import de.rpgframework.shadowrun6.Shadowrun6Tools;
 import de.rpgframework.shadowrun6.chargen.jfx.SR6CharactersOverviewPage;
+import de.rpgframework.shadowrun6.comlink.customdata.SR6CustomDataForms;
 import de.rpgframework.shadowrun6.comlink.pages.AboutPage;
 import de.rpgframework.shadowrun6.comlink.pages.LibraryPage;
 import de.rpgframework.shadowrun6.export.fvtt.SR6FoundryExportPlugin;
@@ -72,6 +75,7 @@ public class ComLinkMain extends EdenClientApplication {
 	static PrintWriter out;
 	private Scene mainScene;
 	private ThemeSwitcher themeSwitcher;
+	private MenuItem navigCustomData;
 
 	//-------------------------------------------------------------------
     public static void main(String[] args) {
@@ -175,7 +179,7 @@ public class ComLinkMain extends EdenClientApplication {
 	@Override
 	public List<StartupStep> getPostGUISteps() {
 		List<StartupStep> merged = new ArrayList<>(super.getPostGUISteps());
-		merged.add(new LoadCustomSR6DataStep());
+		merged.add(new LoadCustomDataStep());
 		merged.add(new LoadSR6CharactersStep(this));
 		return merged;
 	}
@@ -397,12 +401,15 @@ public class ComLinkMain extends EdenClientApplication {
 		navigLookup = new MenuItem(ResourceI18N.get(RES, "navig.lookup"), icoLookup);
 		navigAccount= new MenuItem(ResourceI18N.get(RES, "navig.account"), icoAccount);
 		navigAbout  = new MenuItem(ResourceI18N.get(RES, "navig.about"), icoAbout);
+		navigCustomData = new MenuItem(ResourceI18N.get(RES, "navig.customdata"), new SymbolIcon("edit"));
+		navigCustomData.setId("navig-customdata");
+		SR6CustomDataForms.register();
 		navigChars  .setId("navig-chars");
 		navigLookup .setId("navig-lookup");
 		navigAbout  .setId("navig-about");
 		navigAccount.setId("navig-account");
 
-		drawer.getItems().addAll(navigChars, navigLookup, navigAccount, navigAbout);
+		drawer.getItems().addAll(navigChars, navigLookup, navigCustomData, navigAccount, navigAbout);
 //		if (!Platform.isDesktop() || !PDFViewerServiceFactory.create().isPresent()) {
 //			drawer.getItems().remove(navigPDF);
 //		}
@@ -435,6 +442,8 @@ public class ComLinkMain extends EdenClientApplication {
 				SR6CharactersOverviewPage pg = new SR6CharactersOverviewPage();
 				CharacterProviderLoader.getCharacterProvider().setListener(pg);
 				return pg;
+			} else if (menuItem == navigCustomData) {
+				return new CustomDataPage(RoleplayingSystem.SHADOWRUN6);
 			} else if (menuItem == navigAccount) {
 				return new AccountPage(this, RoleplayingSystem.SHADOWRUN6);
 

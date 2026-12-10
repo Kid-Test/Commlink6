@@ -6,6 +6,7 @@ module de.rpgframework.shadowrun6.chargen.jfx {
 	exports de.rpgframework.shadowrun6.chargen.jfx.page;
 	exports de.rpgframework.shadowrun6.chargen.jfx.wizard;
 	exports de.rpgframework.shadowrun6.chargen.jfx.section;
+	exports de.rpgframework.shadowrun6.chargen.jfx.theme;
 
 	opens de.rpgframework.shadowrun6.chargen.jfx;
 	opens de.rpgframework.shadowrun6.chargen.jfx.listcell to javafx.fxml;
