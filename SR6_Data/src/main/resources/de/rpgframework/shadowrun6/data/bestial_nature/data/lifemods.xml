@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lifemods>
+
+<!-- adult modules -->
+
+  <lifemod id="live_caged" type="ADULT">
+    <requires>
+        <datareq type="QUALITY" ref="shifter" />
+    </requires>
+    <choices>
+      <choice uuid="01a1c6ec-82e9-7235-b271-e85f61e78e23" type="ATTRIBUTE" options="BODY,STRENGTH,WILLPOWER" />
+      <choice uuid="01a1c6ec-b740-715a-a678-63972f5a75f6" type="ATTRIBUTE" options="INTUITION,AGILITY,REACTION" />
+    </choices>
+    <modifications>
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a1c6ec-82e9-7235-b271-e85f61e78e23" value="1" />
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a1c6ec-b740-715a-a678-63972f5a75f6" value="1" />
+      <selmod uuid="01a1c6ec-de97-708c-83ed-5b6738d7fca1">
+        <valmod type="SKILL" ref="con" value="1" id="68014d52-f3da-4bad-ad31-f9647cb15f62" />
+        <valmod type="ATTRIBUTE" ref="EDGE" value="1" id="5c7bcf56-3052-44df-855d-22be15da48bd" />
+        <valmod type="ATTRIBUTE" ref="MAGIC" value="1" id="97b5828a-9333-41a6-83cb-91cc44d24641" />
+      </selmod>
+      <selmod uuid="01a1c6ec-fa40-7228-9a3c-53ac7514080e">
+        <valmod type="ATTRIBUTE" ref="CHARISMA" value="1" id="e24bc95b-dd2f-4999-8fff-5ad39e034b65" />
+        <valmod type="SKILL" ref="close_combat" value="1" id="b43008d9-317d-4416-a141-aff391143237" />
+        <valmod type="SKILL" ref="perception" value="1" id="de608a03-4bf9-40d8-994c-690501894cdf" />
+      </selmod>
+      <valmod type="CREATION_POINTS" ref="CONTACT_POINTS" value="2" />
+      <allowmod type="CONTACT_TYPES" ref="STREET" />
+      <allowmod type="CONTACT_TYPES" ref="CRIMINAL" />
+	  <selmod uuid="01a1c6ed-2095-72da-84ae-570705d12855">
+        <valmod type="SKILL" ref="language" value="1" id="1ba39b82-bfaf-4bc6-ac50-fa722df6f3ff" />
+        <itemmod type="SKILL" ref="knowledge" id="74fc4374-e7e5-4e38-8474-250969bfd883">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.smuggling" />
+        </itemmod>
+        <itemmod type="SKILL" ref="knowledge" id="85e8e53e-6a26-4c18-bc94-1522dd612761">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.mining" />
+        </itemmod>
+        <itemmod type="SKILL" ref="knowledge" id="c1e6ce04-9bb0-4d46-bfa9-7d356372d4a2">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.agriculture" />
+        </itemmod>
+      </selmod>
+    </modifications>
+  </lifemod>
+
+  <lifemod id="live_free" type="ADULT">
+    <requires>
+        <datareq type="QUALITY" ref="shifter" />
+    </requires>
+    <choices>
+      <choice uuid="01a1c6ef-f9a7-716a-b065-75196133b1d4" type="ATTRIBUTE" options="EDGE,MAGIC" />
+      <choice uuid="01a1c6f0-2c6a-7005-b2e6-9f646d8ec6df" type="ATTRIBUTE" options="CHARISMA,INTUITION,WILLPOWER" />
+      <choice uuid="01a1c6f0-561d-72f0-9fe7-7c1813e80b9c" type="SKILL" options="astral,cracking,conjuring,exotic_weapons,sorcery,tasking,enchanting,biotech,engineering,athletics,firearms,piloting,outdoors,influence,stealth,con,perception,close_combat,electronics" />
+    </choices>
+    <modifications>
+      <valmod type="CREATION_POINTS" ref="NUYEN" value="25000" />
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a1c6ef-f9a7-716a-b065-75196133b1d4" value="1" />
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a1c6f0-2c6a-7005-b2e6-9f646d8ec6df" value="1" />
+      <valmod type="SKILL" ref="CHOICE" choice="01a1c6f0-561d-72f0-9fe7-7c1813e80b9c" value="1" />
+      <valmod type="CREATION_POINTS" ref="CONTACT_POINTS" value="4" />
+      <allowmod type="CONTACT_TYPES" ref="STREET" />
+      <allowmod type="CONTACT_TYPES" ref="CORPORATE" />
+      <allowmod type="CONTACT_TYPES" ref="MAGIC" />
+    </modifications>
+  </lifemod>
+
+  <lifemod id="live_wild" type="ADULT">
+    <requires>
+        <datareq type="QUALITY" ref="shifter" />
+    </requires>
+    <choices>
+      <choice uuid="01a1c70b-77b0-739a-84d1-608b1c273e96" type="SKILL" options="outdoors,close_combat,perception" />
+      <choice uuid="01a1c70b-bf29-72a3-95c6-38ff691d7750" type="ATTRIBUTE" options="BODY,WILLPOWER,AGILITY" />
+    </choices>
+    <modifications>
+      <valmod type="SKILL" ref="CHOICE" choice="01a1c70b-77b0-739a-84d1-608b1c273e96" value="1" />
+      <selmod uuid="01a1c70b-e8df-707b-a1c7-e1eebda6e2c4">
+        <valmod type="SKILL" ref="influence" value="1" id="24c9dc7b-b3fc-455c-b7df-29f664030fc5" />
+        <valmod type="SKILL" ref="athletics" value="1" id="6c5d22bb-6bda-49d8-842d-1edc17f44a43" />
+        <valmod type="ATTRIBUTE" ref="STRENGTH" value="1" id="26f5228d-a313-497e-94a8-792084ce3dff" />
+      </selmod>
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a1c70b-bf29-72a3-95c6-38ff691d7750" value="1" />
+      <valmod type="CREATION_POINTS" ref="NUYEN" value="25000" />
+      <valmod type="CREATION_POINTS" ref="CONTACT_POINTS" value="2" />
+      <allowmod type="CONTACT_TYPES" ref="GOVERNMENT" />
+      <allowmod type="CONTACT_TYPES" ref="MAGIC" />
+      <allowmod type="CONTACT_TYPES" ref="CRIMINAL" />
+	  <selmod uuid="01a1c70c-07bf-7202-8c6b-bbf892268e85">
+        <itemmod type="SKILL" ref="knowledge" id="ac7d3211-db4f-4425-b10b-8afc6f5c0031">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.biology" />
+        </itemmod>
+        <itemmod type="SKILL" ref="knowledge" id="3df1cc7a-94c2-48d9-bfa1-d87c56d08d7c">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.zoology" />
+        </itemmod>
+        <itemmod type="SKILL" ref="knowledge" id="8f337a07-bef7-4fa1-bedb-1b69a431a209">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.parazoology" />
+        </itemmod>
+        <itemmod type="SKILL" ref="knowledge" id="b550b51a-7c07-46b7-bf27-ce4e7d702a20">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.meteorology" />
+        </itemmod>
+        <itemmod type="SKILL" ref="knowledge" id="cbaee5d7-3274-41d6-a1e3-0068c7348278">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.area_knowledge" />
+        </itemmod>
+      </selmod>
+    </modifications>
+  </lifemod>
+
+  <lifemod id="pack_leader" type="ADULT">
+    <requires>
+        <datareq type="QUALITY" ref="shifter" />
+    </requires>
+    <modifications>
+      <selmod uuid="01a1c70e-e9cb-72cc-8f47-b88a89e7b12a">
+        <valmod type="SKILL" ref="influence" value="1" id="93e2f0e3-a573-41cc-89ad-954eb9fe3682" />
+        <valmod type="ATTRIBUTE" ref="CHARISMA" value="1" id="b15bd356-29a2-43f9-abd9-e4d268160f3f" />
+        <valmod type="ATTRIBUTE" ref="INTUITION" value="1" id="c704680e-bdf7-4a26-bc25-8ceb835b6be7" />
+      </selmod>
+      <selmod uuid="01a1c70f-075a-7020-a07f-320ffed3943c">
+        <valmod type="SKILL" ref="close_combat" value="1" id="5c1fc92e-bd3b-45be-a9c1-20cae8da100e" />
+        <valmod type="ATTRIBUTE" ref="STRENGTH" value="1" id="c6729e6e-7eab-401a-af2c-18020f7c48d4" />
+        <valmod type="ATTRIBUTE" ref="WILLPOWER" value="1" id="ca68d05b-ab7f-41f4-a710-8e71eb65677d" />
+      </selmod>
+      <valmod type="CREATION_POINTS" ref="NUYEN" value="50000" />
+      <valmod type="CREATION_POINTS" ref="CONTACT_POINTS" value="4" />
+      <allowmod type="CONTACT_TYPES" ref="GOVERNMENT" />
+      <allowmod type="CONTACT_TYPES" ref="CRIMINAL" />
+      <allowmod type="CONTACT_TYPES" ref="CORPORATE" />
+    </modifications>
+  </lifemod>
+
+  <lifemod id="urbane_shifter" type="ADULT">
+    <requires>
+        <datareq type="QUALITY" ref="shifter" />
+    </requires>
+    <choices>
+      <choice uuid="01a1c716-d020-73ef-ae89-1b98963b6f89" type="ATTRIBUTE" options="CHARISMA,INTUITION,EDGE" />
+      <choice uuid="01a1c716-fbcc-739a-a566-812927819b35" type="SKILL" options="electronics,influence,piloting" />
+      <choice uuid="01a1c717-2e78-7290-80fe-0871e73c313d" type="SKILL" options="con,cracking,engineering" />
+    </choices>
+    <modifications>
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a1c716-d020-73ef-ae89-1b98963b6f89" value="1" />
+      <valmod type="SKILL" ref="CHOICE" choice="01a1c716-fbcc-739a-a566-812927819b35" value="1" />
+      <valmod type="SKILL" ref="CHOICE" choice="01a1c717-2e78-7290-80fe-0871e73c313d" value="1" />
+      <valmod type="CREATION_POINTS" ref="NUYEN" value="25000" />
+      <valmod type="CREATION_POINTS" ref="CONTACT_POINTS" value="2" />
+      <allowmod type="CONTACT_TYPES" ref="STREET" />
+      <allowmod type="CONTACT_TYPES" ref="CRIMINAL" />
+      <allowmod type="CONTACT_TYPES" ref="CORPORATE" />
+    </modifications>
+  </lifemod>
+
+  <lifemod id="wild_hunter" type="ADULT">
+    <requires>
+        <datareq type="QUALITY" ref="shifter" />
+    </requires>
+    <choices>
+      <choice uuid="01a1c71f-fa2f-73c5-a959-0ab05ce17b2c" type="SKILL" options="close_combat,outdoors,perception" />
+      <choice uuid="01a1c720-3a3e-735b-9e38-2eea84e233f7" type="SKILL" options="close_combat,outdoors,perception" />
+      <choice uuid="01a1c720-625e-719a-8d4a-43bb95e0ae05" type="ATTRIBUTE" options="STRENGTH,BODY,AGILITY" />
+    </choices>
+    <modifications>
+      <valmod type="SKILL" ref="CHOICE" choice="01a1c71f-fa2f-73c5-a959-0ab05ce17b2c" value="1" />
+      <valmod type="SKILL" ref="CHOICE" choice="01a1c720-3a3e-735b-9e38-2eea84e233f7" value="1" />
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a1c720-625e-719a-8d4a-43bb95e0ae05" value="1" />
+      <valmod type="CREATION_POINTS" ref="NUYEN" value="25000" />
+      <valmod type="CREATION_POINTS" ref="CONTACT_POINTS" value="2" />
+      <allowmod type="CONTACT_TYPES" ref="MAGIC" />
+      <allowmod type="CONTACT_TYPES" ref="CRIMINAL" />
+	  <selmod uuid="01a1c720-d1ee-726b-8f80-596bfafed962">
+        <itemmod type="SKILL" ref="knowledge" id="9ce47652-5626-43b7-b510-22b62e8be9da">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.parazoology" />
+        </itemmod>
+        <itemmod type="SKILL" ref="knowledge" id="562358af-84c5-4c13-abf4-8e7d5c492e0d">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.talismongering" />
+        </itemmod>
+        <itemmod type="SKILL" ref="knowledge" id="dd51ab2f-73c2-4847-90c5-74c26dce0f3c">
+          <decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.smuggling" />
+        </itemmod>
+      </selmod>
+    </modifications>
+  </lifemod>
+
+<!-- event modules -->  
+
+  <lifemod id="captured" type="EVENT">
+    <requires>
+        <datareq type="QUALITY" ref="shifter" />
+    </requires>
+    <choices>
+      <choice uuid="01a1c725-6e4b-7166-b8ec-f3732f7502be" type="ATTRIBUTE" options="AGILITY,BODY,REACTION,STRENGTH" />
+      <choice uuid="01a1c725-b013-705e-a0a9-5bf8ad8cb48d" type="ATTRIBUTE" options="CHARISMA,INTUITION,LOGIC,WILLPOWER" />
+      <choice uuid="01a1c725-d971-7251-8fd2-ddab981daa15" type="ATTRIBUTE" options="EDGE,MAGIC" />
+      <choice uuid="01a1c726-0e4d-7394-a026-fdc505fd2cd5" type="SKILL" options="stealth,engineering,con" />
+    </choices>
+    <modifications>
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a1c725-6e4b-7166-b8ec-f3732f7502be" value="1" />
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a1c725-b013-705e-a0a9-5bf8ad8cb48d" value="1" />
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a1c725-d971-7251-8fd2-ddab981daa15" value="1" />
+      <valmod type="SKILL" ref="CHOICE" choice="01a1c726-0e4d-7394-a026-fdc505fd2cd5" value="1" />
+      <valmod type="CREATION_POINTS" ref="CONTACT_POINTS" value="2" />
+      <allowmod type="CONTACT_TYPES" ref="EXISTING" />
+      <itemmod type="SKILL" ref="knowledge"/>
+    </modifications>
+  </lifemod>
+
+  <lifemod id="escaped" type="EVENT">
+    <requires>
+        <datareq type="QUALITY" ref="shifter" />
+    </requires>
+    <choices>
+      <choice uuid="01a1c734-ad6d-7094-95fa-84ae7ce884c6" type="ATTRIBUTE" options="AGILITY,CHARISMA,MAGIC" />
+      <choice uuid="01a1c735-1373-70f6-ac5d-8edac5629fca" type="QUALITY" ref="NEGATIVE,POSITIVE" />
+    </choices>
+    <modifications>
+      <selmod uuid="01a1c735-4577-730e-9d83-1a25cf81e4cd">
+        <valmod type="SKILL" ref="close_combat" value="1" id="62f8eb03-80c8-411d-a401-41389dd88227" />
+        <valmod type="SKILL" ref="con" value="1" id="48e80c20-2b24-41d8-8193-e9209f8fe59d" />
+        <valmod type="ATTRIBUTE" ref="EDGE" value="1" id="0c107dd6-1f17-48e6-8389-36b06fc48157" />
+      </selmod>
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a1c734-ad6d-7094-95fa-84ae7ce884c6" value="1" />
+      <selmod uuid="01a1c735-63b2-72ed-8823-f2de64adbd65">
+        <valmod type="SKILL" ref="stealth" value="1" id="6f4fef84-e7a8-42ee-929e-2fb066b5d5c1" />
+        <valmod type="SKILL" ref="athletics" value="1" id="14542327-491b-4db4-93e6-67f8e35456c7" />
+        <valmod type="ATTRIBUTE" ref="BODY" value="1" id="c64de794-e215-49a3-b09e-060507ba345b" />
+      </selmod>
+      <selmod uuid="01a1c735-8f20-71b6-9668-cf25edf2a8c7">
+        <valmod type="ATTRIBUTE" ref="STRENGTH" value="1" id="3edb2930-cb25-4c7a-b767-81115ec4ea98" />
+        <valmod type="SKILL" ref="engineering" value="1" id="69daa74e-f88d-454a-ac4a-9c84809142c3" />
+        <valmod type="ATTRIBUTE" ref="INTUITION" value="1" id="0200c0a9-ae10-4db7-b452-c08f1f34f1cf" />
+      </selmod>
+      <valmod type="CREATION_POINTS" ref="CONTACT_POINTS" value="4" />
+      <allowmod type="CONTACT_TYPES" ref="EXISTING" />
+	  <itemmod type="QUALITY" ref="CHOICE" choice="01a1c735-1373-70f6-ac5d-8edac5629fca" />
+    </modifications>
+  </lifemod>
+
+</lifemods>

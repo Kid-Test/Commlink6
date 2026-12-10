@@ -626,7 +626,7 @@ public class Shadowrun6DataPlugin  {
 		logger.log(Level.DEBUG, "Loaded "+list.size()+" augmentation PACKs");
 		list = Shadowrun6Core.loadDataItems(ItemTemplateList.class, ItemTemplate.class, set, clazz,"companion/data/packs-vehicles.xml");
 		logger.log(Level.DEBUG, "Loaded "+list.size()+" vehicle PACKs");
-		list = Shadowrun6Core.loadDataItems(LifepathModuleList.class, LifepathModule.class, set, clazz,"companion/data/lifepath.xml");
+		list = Shadowrun6Core.loadDataItems(LifepathModuleList.class, LifepathModule.class, set, clazz,"companion/data/lifemods.xml");
 		logger.log(Level.WARNING, "Loaded "+list.size()+" lifepath modules");
 		list = Shadowrun6Core.loadDataItems(ContactTypeList.class, ContactType.class, set, clazz, "companion/data/contact_types.xml");
 		logger.log(Level.DEBUG, "Loaded {0} contact types", list.size());
@@ -1069,6 +1069,8 @@ public class Shadowrun6DataPlugin  {
 		logger.log(Level.DEBUG, "Loaded {0} edge actions 'Smooth Operations'", list.size());
 		list = Shadowrun6Core.loadDataItems(ItemEnhancementList.class, SR6ItemEnhancement.class, set, clazz,"smooth_operations/data/weapon_modifications.xml");
 		logger.log(Level.DEBUG, "Loaded "+list.size()+" weapon modifications");
+		list = Shadowrun6Core.loadDataItems(LifepathModuleList.class, LifepathModule.class, set, clazz,"smooth_operations/data/lifemods.xml");
+		logger.log(Level.WARNING, "Loaded "+list.size()+" lifepath modules");
 
 //		System.exit(1);
 	}
@@ -1104,6 +1106,8 @@ public class Shadowrun6DataPlugin  {
 		logger.log(Level.DEBUG, "Loaded "+list.size()+" drones");
 		list = Shadowrun6Core.loadDataItems(AmmunitionTypeList.class, AmmunitionType.class, set, clazz,"bestial_nature/data/ammunition_types.xml");
 		logger.log(Level.DEBUG, "Loaded "+list.size()+" ammunition types");
+		list = Shadowrun6Core.loadDataItems(LifepathModuleList.class, LifepathModule.class, set, clazz,"bestial_nature/data/lifemods.xml");
+		logger.log(Level.WARNING, "Loaded "+list.size()+" lifepath modules");
 	}
 
 	//-------------------------------------------------------------------
