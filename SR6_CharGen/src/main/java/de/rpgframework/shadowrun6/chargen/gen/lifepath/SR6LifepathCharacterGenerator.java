@@ -58,8 +58,6 @@ public class SR6LifepathCharacterGenerator extends CommonSR6CharacterGenerator i
 	private boolean setupDone;
 
 	private BornThisWayGenerator bornThisWay;
-	private ChildhoodGenerator childhood;
-	private EarlyAdultGenerator earlyAdult;
 	private SR6LifePathModuleGenerator modules;
 
 	//-------------------------------------------------------------------
@@ -251,8 +249,6 @@ public class SR6LifepathCharacterGenerator extends CommonSR6CharacterGenerator i
 			processChain.add(drake);
 			processChain.add(magicReso);
 			processChain.add(bornThisWay);
-			processChain.add(childhood);
-			processChain.add(earlyAdult);
 			processChain.add(modules);
 			processChain.add(qualities);
 			processChain.add(qPaths);
@@ -317,8 +313,6 @@ public class SR6LifepathCharacterGenerator extends CommonSR6CharacterGenerator i
 		meta = new SR6LifePathMetatypeController(this);
 		magicReso = new SR6LifePathMagicOrResonanceController(this);
 		bornThisWay = new BornThisWayGenerator(this);
-		childhood = new ChildhoodGenerator(this);
-		earlyAdult= new EarlyAdultGenerator(this);
 		modules   = new SR6LifePathModuleGenerator(this);
 		attributes = new SR6LifePathAttributeGenerator(this);
 		skills = new SR6FreeSkillGenerator(this);
@@ -431,24 +425,6 @@ public class SR6LifepathCharacterGenerator extends CommonSR6CharacterGenerator i
 	@Override
 	public BornThisWayGenerator getBornThisWayGenerator() {
 		return bornThisWay;
-	}
-
-	//-------------------------------------------------------------------
-	/**
-	 * @see de.rpgframework.shadowrun6.chargen.charctrl.SR6CharacterGenerator#getChildhoodGenerator()
-	 */
-	@Override
-	public ChildhoodGenerator getChildhoodGenerator() {
-		return childhood;
-	}
-
-	//-------------------------------------------------------------------
-	/**
-	 * @see de.rpgframework.shadowrun6.chargen.charctrl.SR6CharacterGenerator#getEarlyAdultGenerator()
-	 */
-	@Override
-	public EarlyAdultGenerator getEarlyAdultGenerator() {
-		return earlyAdult;
 	}
 
 }

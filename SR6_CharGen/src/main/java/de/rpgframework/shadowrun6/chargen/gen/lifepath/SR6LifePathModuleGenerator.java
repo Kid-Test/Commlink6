@@ -4,6 +4,7 @@ import java.lang.System.Logger.Level;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -14,16 +15,21 @@ import de.rpgframework.genericrpg.chargen.ComplexDataItemController;
 import de.rpgframework.genericrpg.chargen.OperationResult;
 import de.rpgframework.genericrpg.chargen.RecommendationState;
 import de.rpgframework.genericrpg.data.Choice;
+import de.rpgframework.genericrpg.data.ComplexDataItem;
+import de.rpgframework.genericrpg.data.ComplexDataItemValue;
 import de.rpgframework.genericrpg.data.Decision;
 import de.rpgframework.genericrpg.data.GenericRPGTools;
 import de.rpgframework.genericrpg.modification.DataItemModification;
 import de.rpgframework.genericrpg.modification.Modification;
+import de.rpgframework.genericrpg.modification.ModificationChoice;
+import de.rpgframework.genericrpg.modification.ModificationGroup;
 import de.rpgframework.genericrpg.modification.ValueModification;
 import de.rpgframework.genericrpg.requirements.AnyRequirement;
 import de.rpgframework.genericrpg.requirements.ExistenceRequirement;
 import de.rpgframework.genericrpg.requirements.Requirement;
 import de.rpgframework.shadowrun6.CreatePoints;
 import de.rpgframework.shadowrun6.LifepathModule;
+import de.rpgframework.shadowrun6.LifepathModule.Type;
 import de.rpgframework.shadowrun6.LifepathModuleValue;
 import de.rpgframework.shadowrun6.SR6Quality;
 import de.rpgframework.shadowrun6.Shadowrun6Core;
@@ -33,7 +39,7 @@ import de.rpgframework.shadowrun6.chargen.charctrl.SR6RejectReasons;
 import de.rpgframework.shadowrun6.modifications.ShadowrunReference;
 
 /**
- *
+ * Expect 1x CHILDHOOD, 1x TEENAGE and 8x ADULT modules
  */
 public class SR6LifePathModuleGenerator extends ControllerImpl<LifepathModule>
 		implements ComplexDataItemController<LifepathModule, LifepathModuleValue> {
@@ -68,10 +74,20 @@ public class SR6LifePathModuleGenerator extends ControllerImpl<LifepathModule>
 	public List<LifepathModuleValue> getSelected() {
 		return ((SR6LifepathCharacterGenerator) parent).getSettings().getModules();
 	}
+	//-------------------------------------------------------------------
+	public List<LifepathModuleValue> getSelected(Type type) {
+		return ((SR6LifepathCharacterGenerator) parent).getSettings().getModules().stream()
+				.filter(mod -> mod.getResolved().getType()==type)
+				.toList();
+	}
 
 	//-------------------------------------------------------------------
-	public int getMaximumModules() {
-		return ((SR6LifepathCharacterGenerator) parent).getLifePathMaximumModules();
+	public int getMaximumModules(LifepathModule.Type type) {
+		return switch (type) {
+		case CHILDHOOD -> 1;
+		case TEENAGER -> 1;
+		default -> ((SR6LifepathCharacterGenerator) parent).getLifePathMaximumModules();
+		};
 	}
 
 	//-------------------------------------------------------------------
@@ -122,9 +138,14 @@ public class SR6LifePathModuleGenerator extends ControllerImpl<LifepathModule>
 	@Override
 	public Possible canBeSelected(LifepathModule value, Decision... decisions) {
 		if (value==null) return Possible.FALSE;
-		int maximumModules = getMaximumModules();
-		if (getSelected().size()>=maximumModules)
-			return new Possible(Severity.STOPPER, SR6RejectReasons.RES, SR6RejectReasons.IMPOSS_LIFEPATH_MODULE_LIMIT, maximumModules);
+		int maximumModules = getMaximumModules(value.getType());
+		
+		if (getSelected(value.getType()).size()>=maximumModules)
+			return new Possible(Severity.STOPPER, SR6RejectReasons.RES, SR6RejectReasons.IMPOSS_LIFEPATH_MODULE_LIMIT, maximumModules);				
+		
+		// Only one module may be taken twice
+		// TODO: Find out if there already is one module that has been taken twice
+		
 		long sameModule = getSelected().stream()
 				.filter(val -> val.getKey().equals(value.getId()))
 				.count();
@@ -304,6 +325,43 @@ public class SR6LifePathModuleGenerator extends ControllerImpl<LifepathModule>
 	}
 
 	//-------------------------------------------------------------------
+	private List<Modification> instantiate(Modification tmp, ComplexDataItem module, ComplexDataItemValue modVal) {
+		List<Modification> unprocessed = new ArrayList<>();
+		if (tmp instanceof DataItemModification mod) {
+			if (mod.getConnectedChoice()!=null) {
+				Choice choice = module.getChoice(mod.getConnectedChoice());
+				Decision dec  = modVal.getDecision(choice.getUUID());
+				List<Modification> toAdd = GenericRPGTools.decisionToModifications(mod, choice, dec);
+				logger.log(Level.INFO, "For {0} decision {1} for {2} leads to {3}",modVal.getKey(), dec.getValue(), dec.getChoiceUUID(), toAdd);
+				toAdd.forEach(generated -> unprocessed.add(normalizeModuleModification(generated, module)));
+			} else {
+				unprocessed.add(normalizeModuleModification(tmp, module));
+			}
+		} else if (tmp instanceof ModificationChoice selmod) {
+			// Find a decision matching <selmod>
+			Decision dec  = modVal.getDecision(selmod.getUUID());
+			if (dec==null) {
+				logger.log(Level.ERROR, "Missing decision for <selmod uuid=''{0}''>", selmod.getUUID());
+				return List.of();
+			}
+			// Expect the decision to be a UUID referencing a child modification of selmod
+			Modification unknownMod = selmod.getModification(UUID.fromString(dec.getValue()));
+			if (unknownMod==null) {
+				logger.log(Level.ERROR, "{0} refers to unknown modification {1} in {2}", modVal, UUID.fromString(dec.getValue()), selmod);
+			} else
+				unprocessed.addAll( instantiate(unknownMod, module, modVal));
+		} else if (tmp instanceof ModificationGroup allmod) {
+			// Apply all the contained modifications
+			for (Modification inner : allmod) {
+				unprocessed.addAll( instantiate(inner, module, modVal));
+			}
+		} else {
+			unprocessed.add(normalizeModuleModification(tmp, module));
+		}
+		return unprocessed;
+	}
+	
+	//-------------------------------------------------------------------
 	/**
 	 * @see de.rpgframework.character.ProcessingStep#process(java.util.List)
 	 */
@@ -334,27 +392,15 @@ public class SR6LifePathModuleGenerator extends ControllerImpl<LifepathModule>
 
 			// Now inject modifications from modules
 			for (LifepathModuleValue modVal : getSelected()) {
-				selectionsLeft--;
+				if (modVal.getResolved().getType()!=Type.CHILDHOOD && modVal.getResolved().getType()!=Type.TEENAGER)
+					selectionsLeft--;
 				LifepathModule module = modVal.getResolved();
 				for (Modification tmp : module.getOutgoingModifications()) {
-					if (tmp instanceof DataItemModification) {
-						DataItemModification mod = (DataItemModification)tmp;
-						if (mod.getConnectedChoice()!=null) {
-							Choice choice = module.getChoice(mod.getConnectedChoice());
-							Decision dec  = modVal.getDecision(choice.getUUID());
-							List<Modification> toAdd = GenericRPGTools.decisionToModifications(mod, choice, dec);
-							logger.log(Level.INFO, "For {0} decision {1} for {2} leads to {3}",modVal.getKey(), dec.getValue(), dec.getChoiceUUID(), toAdd);
-							toAdd.forEach(generated -> unprocessed.add(normalizeModuleModification(generated, module)));
-						} else {
-							unprocessed.add(normalizeModuleModification(tmp, module));
-						}
-					} else {
-						unprocessed.add(normalizeModuleModification(tmp, module));
-					}
+					unprocessed.addAll(instantiate(tmp, module, modVal));
 				}
 
 			}
-			int maximumModules = getMaximumModules();
+			int maximumModules = getMaximumModules(Type.ADULT);
 			if (getSelected().size()<maximumModules) {
 				todos.add(new de.rpgframework.genericrpg.ToDoElement(Severity.STOPPER, SR6RejectReasons.RES, SR6RejectReasons.TODO_NOT_ENOUGH_LIFEPATH_MODULES, maximumModules - getSelected().size()));
 			} else if (getSelected().size()>maximumModules) {
@@ -377,7 +423,7 @@ public class SR6LifePathModuleGenerator extends ControllerImpl<LifepathModule>
 	}
 
 	//-------------------------------------------------------------------
-	private Modification normalizeModuleModification(Modification mod, LifepathModule module) {
+	private Modification normalizeModuleModification(Modification mod, ComplexDataItem module) {
 		if (mod instanceof ValueModification && mod.getReferenceType()==ShadowrunReference.SKILL) {
 			ValueModification val = (ValueModification) mod;
 			if (val.getSet()!=ValueType.NATURAL) {
@@ -385,6 +431,11 @@ public class SR6LifePathModuleGenerator extends ControllerImpl<LifepathModule>
 				ret.getDecisions().addAll(val.getDecisions());
 				return ret;
 			}
+		} else if (mod instanceof DataItemModification item && mod.getReferenceType()==ShadowrunReference.SKILL) {
+			DataItemModification ret = new DataItemModification(ShadowrunReference.SKILL, item.getKey());
+			ret.setSource(module);
+			ret.getDecisions().addAll(item.getDecisions());
+			return ret;
 		}
 		return mod;
 	}

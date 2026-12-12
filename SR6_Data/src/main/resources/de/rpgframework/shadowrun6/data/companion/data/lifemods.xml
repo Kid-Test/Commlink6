@@ -11,17 +11,17 @@
       <choice uuid="01a266d1-9115-7030-8c31-c50ef5766016" type="QUALITY" ref="NEGATIVE" />
 	</choices>
     <modifications>
-      <valmod type="SKILL" ref="CHOICE" choice="01a266cc-e6c4-7076-b164-6a47a38ca36d" value="2" />
-      <selmod>
-        <allmod>
+      <valmod type="SKILL" ref="CHOICE" choice="01a266cc-e6c4-7076-b164-6a47a38ca36d" value="0" />
+      <selmod uuid="f22848c3-b992-4153-a53c-9e59b8cff1eb">
+        <allmod uuid="1f29c2ef-9f61-4eb0-bef8-55f1a3aeeb42">
           <!-- One positive and one negative quality -->
           <itemmod type="QUALITY" ref="CHOICE" choice="01a266d1-4a9f-72ec-870d-3a4b409c1d4b" />
           <itemmod type="QUALITY" ref="CHOICE" choice="01a266d1-9115-7030-8c31-c50ef5766016" />
         </allmod>
         <!-- just One positive quality -->
-        <itemmod type="QUALITY" ref="CHOICE" choice="01a266d1-4a9f-72ec-870d-3a4b409c1d4b" />
+        <itemmod type="QUALITY" ref="CHOICE" choice="01a266d1-4a9f-72ec-870d-3a4b409c1d4b" id="043aac47-3dce-47da-9d31-1a7317284be3"/>
         <!-- just One negative quality -->
-        <itemmod type="QUALITY" ref="CHOICE" choice="01a266d1-9115-7030-8c31-c50ef5766016" />
+        <itemmod type="QUALITY" ref="CHOICE" choice="01a266d1-9115-7030-8c31-c50ef5766016" id="5cc841c7-b2cf-4214-993b-cad1b809410f" />
       </selmod>
       <itemmod type="SKILL" ref="knowledge" id="01a266cf-8ba8-7131-b015-8bcc1e745fa9">
 		<decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.area_knowledge" />

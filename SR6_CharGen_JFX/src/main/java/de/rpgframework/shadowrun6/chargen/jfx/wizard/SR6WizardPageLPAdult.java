@@ -130,7 +130,7 @@ public class SR6WizardPageLPAdult extends WizardPage implements ControllerListen
 		selection.setAvailableStyle("-fx-min-width: 20em; -fx-max-width: 28em");
 		selection.setSelectedStyle("-fx-min-width: 20em; -fx-max-width: 30em");
 		selection.setAvailablePlaceholder(ResourceI18N.get(RES, "page.adult.placeholder.available"));
-		selection.setSelectedPlaceholder(ResourceI18N.format(RES, "page.adult.placeholder.selected", modules.getMaximumModules()));
+		selection.setSelectedPlaceholder(ResourceI18N.format(RES, "page.adult.placeholder.selected", modules.getMaximumModules(LifepathModule.Type.ADULT)));
 		selection.setShowHeadings(ResponsiveControlManager.getCurrentMode()!=WindowMode.MINIMAL);
 		selection.setRequirementResolver(Shadowrun6Tools.requirementResolver(Locale.getDefault()));
 		selection.setModificationResolver(Shadowrun6Tools.modificationResolver(Locale.getDefault()));
@@ -159,7 +159,7 @@ public class SR6WizardPageLPAdult extends WizardPage implements ControllerListen
 			return;
 		ensureSelection();
 		backHeader.setValue(charGen.getModel().getKarmaFree());
-		int maximumModules = modules.getMaximumModules();
+		int maximumModules = modules.getMaximumModules(LifepathModule.Type.ADULT);
 		lbIntro.setText(ResourceI18N.format(RES, "page.adult.intro", maximumModules));
 		lbCount.setText(ResourceI18N.format(RES, "page.adult.count", modules.getSelected().size(), maximumModules));
 		if (selection!=null) {

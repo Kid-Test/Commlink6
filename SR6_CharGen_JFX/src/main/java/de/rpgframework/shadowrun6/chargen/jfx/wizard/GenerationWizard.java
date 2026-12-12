@@ -69,8 +69,8 @@ public class GenerationWizard extends Wizard implements ControllerListener {
 	private SR6WizardPageShifter shifter;
 	private SR6WizardPageMagicOrResonance magic;
 	private SR6WizardPageBornThisWay bornThisWay;
-	private SR6WizardPageLPChildhood lpChildhood;
-	private SR6WizardPageLPEarlyAdult lpEarlyAdult;
+//	private SR6WizardPageLPChildhood lpChildhood;
+//	private SR6WizardPageLPEarlyAdult lpEarlyAdult;
 	private SR6WizardPageLPAdult lpAdult;
 	private SR6WizardPageQualities qualities;
 	private SR6WizardPageAttributes attrib;
@@ -119,9 +119,9 @@ public class GenerationWizard extends Wizard implements ControllerListener {
 				break;
 			case MAGIC_OR_RESONANCE: ret.add(magic); break;
 			case LP_BORN_THIS_WAY: ret.add(bornThisWay); break;
-			case LP_CHILDHOOD : ret.add(lpChildhood); break;
-			case LP_TEENAGE   : ret.add(lpEarlyAdult); break;
-			case LP_ADULT     : ret.add(lpAdult); break;
+//			case LP_CHILDHOOD : ret.add(lpChildhood); break;
+//			case LP_TEENAGE   : ret.add(lpEarlyAdult); break;
+//			case LP_ADULT     : ret.add(lpAdult); break;
 			case QUALITIES    : ret.add(qualities); break;
 			case ATTRIBUTES   : ret.add(   attrib); break;
 			case SKILLS       : ret.add(   skills); break;
@@ -166,8 +166,8 @@ public class GenerationWizard extends Wizard implements ControllerListener {
 		drake     = new SR6WizardPageDrake(this, wrapper);
 		animalism   = new SR6WizardPageAnimalism(this, wrapper);
 		bornThisWay = new SR6WizardPageBornThisWay(this, wrapper);
-		lpChildhood = new SR6WizardPageLPChildhood(this, wrapper);
-		lpEarlyAdult = new SR6WizardPageLPEarlyAdult(this, wrapper);
+//		lpChildhood = new SR6WizardPageLPChildhood(this, wrapper);
+//		lpEarlyAdult = new SR6WizardPageLPEarlyAdult(this, wrapper);
 		lpAdult = new SR6WizardPageLPAdult(this, wrapper);
 		qualities = new SR6WizardPageQualities(this, wrapper);
 		attrib = new SR6WizardPageAttributes(this, wrapper.getWrapped());

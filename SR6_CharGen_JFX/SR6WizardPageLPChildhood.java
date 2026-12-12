@@ -14,7 +14,6 @@ import java.util.ResourceBundle;
 
 import org.prelle.javafx.AlertManager;
 import org.prelle.javafx.AlertType;
-import javafx.scene.control.ButtonType;
 import org.prelle.javafx.FlexibleApplication;
 import org.prelle.javafx.ManagedDialog;
 import org.prelle.javafx.OptionalNodePane;
@@ -29,7 +28,6 @@ import de.rpgframework.genericrpg.chargen.ControllerEvent;
 import de.rpgframework.genericrpg.chargen.ControllerListener;
 import de.rpgframework.genericrpg.chargen.OperationResult;
 import de.rpgframework.genericrpg.chargen.SingleComplexDataItemController;
-import de.rpgframework.genericrpg.data.Choice;
 import de.rpgframework.genericrpg.data.Decision;
 import de.rpgframework.jfx.BlankableValueControl;
 import de.rpgframework.jfx.GenericDescriptionVBox;
@@ -41,19 +39,20 @@ import de.rpgframework.shadowrun.chargen.jfx.listcell.QualityValueListCell;
 import de.rpgframework.shadowrun.chargen.jfx.pages.FilterQualities;
 import de.rpgframework.shadowrun.chargen.jfx.pane.QualitySelector;
 import de.rpgframework.shadowrun.chargen.jfx.wizard.AWizardPageQualities;
-import de.rpgframework.shadowrun6.SR6Quality;
+import de.rpgframework.shadowrun6.LifepathModule;
 import de.rpgframework.shadowrun6.SR6Skill;
 import de.rpgframework.shadowrun6.Shadowrun6Tools;
 import de.rpgframework.shadowrun6.chargen.charctrl.SR6CharacterGenerator;
 import de.rpgframework.shadowrun6.chargen.gen.GeneratorWrapper;
-import de.rpgframework.shadowrun6.chargen.gen.lifepath.ChildhoodGenerator;
 import de.rpgframework.shadowrun6.chargen.gen.lifepath.ChildhoodGenerator.SimpleSkillController;
+import de.rpgframework.shadowrun6.chargen.gen.lifepath.SR6LifePathModuleGenerator;
 import de.rpgframework.shadowrun6.chargen.gen.lifepath.SR6LifePathSettings;
 import de.rpgframework.shadowrun6.chargen.jfx.SR6JFXTools;
 import de.rpgframework.shadowrun6.chargen.jfx.listcell.SelectedSkillListCell;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
@@ -74,7 +73,7 @@ public class SR6WizardPageLPChildhood extends WizardPage implements ControllerLi
 	private final static ResourceBundle RES = ResourceBundle.getBundle(SR6WizardPageLPChildhood.class.getPackageName()+".SR6WizardPages");
 
 	protected SR6CharacterGenerator charGen;
-	protected ChildhoodGenerator childhood;
+	protected SR6LifePathModuleGenerator childhood;
 
 	private TilePane tpSkills;
 	private ListView<SR6Skill> lvSkills;
@@ -101,7 +100,7 @@ public class SR6WizardPageLPChildhood extends WizardPage implements ControllerLi
 		initLayout();
 		initInteractivity();
 
-		childhood = ((GeneratorWrapper)charGen).getWrapped().getChildhoodGenerator();
+		childhood = ((GeneratorWrapper)charGen).getWrapped().getLifePathModuleGenerator();
 
 		charGen.addListener(this);
 	}
@@ -351,7 +350,7 @@ public class SR6WizardPageLPChildhood extends WizardPage implements ControllerLi
 		setTextIfChanged(taDescription, charGen.getModel().getLifepathChildhoodBackground());
 
 
-		lvSkills.getItems().setAll(childhood.getAvailableSkills());
+		lvSkills.getItems().setAll(childhood.getAvailableSkills(LifepathModule.Type.CHILDHOOD));
 		lvQualities.getItems().setAll(childhood.getQualityController().getSelected());
 		SimpleSkillController sklCtrl = childhood.getSkillController();
 		for (SR6Skill skl : childhood.getAvailableSkills()) {

@@ -4,7 +4,7 @@
 	<power id="bloodhound" cost="0.25" act="PASSIVE"/>
 	<power id="command_presence" cost="0.5" act="PASSIVE">
 		<requires>
-			<valuereq type="ATTRIBUTE" ref="charisma" value="4" apply="CHARACTER"/>
+			<valuereq type="ATTRIBUTE" ref="CHARISMA" value="4" apply="CHARACTER"/>
 			<valuereq type="SKILL" ref="influence" value="4" apply="CHARACTER"/>
 		</requires>
 		<modifications>

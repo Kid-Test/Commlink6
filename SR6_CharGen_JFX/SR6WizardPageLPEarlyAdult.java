@@ -20,7 +20,7 @@ import de.rpgframework.shadowrun6.SR6Skill;
 import de.rpgframework.shadowrun6.chargen.charctrl.SR6CharacterGenerator;
 import de.rpgframework.shadowrun6.chargen.gen.GeneratorWrapper;
 import de.rpgframework.shadowrun6.chargen.gen.lifepath.ChildhoodGenerator.SimpleSkillController;
-import de.rpgframework.shadowrun6.chargen.gen.lifepath.EarlyAdultGenerator;
+import de.rpgframework.shadowrun6.chargen.gen.lifepath.SR6LifePathModuleGenerator;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -38,7 +38,7 @@ public class SR6WizardPageLPEarlyAdult extends WizardPage implements ControllerL
 	private final static ResourceBundle RES = ResourceBundle.getBundle(SR6WizardPageLPEarlyAdult.class.getPackageName()+".SR6WizardPages");
 
 	protected SR6CharacterGenerator charGen;
-	protected EarlyAdultGenerator earlyAdult;
+	protected SR6LifePathModuleGenerator earlyAdult;
 	private TilePane tpSkills;
 	private TilePane tpAttributes;
 	private NumberUnitBackHeader backHeader;
@@ -48,7 +48,7 @@ public class SR6WizardPageLPEarlyAdult extends WizardPage implements ControllerL
 		super();
 		setWizard(wizard);
 		this.charGen = charGen;
-		this.earlyAdult = charGen.getWrapped().getEarlyAdultGenerator();
+		this.earlyAdult = charGen.getWrapped().getLifePathModuleGenerator();
 		setTitle(ResourceI18N.get(RES, "page.teenager.title"));
 		initComponents();
 		initLayout();

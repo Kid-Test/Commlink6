@@ -42,7 +42,7 @@
 	<!-- Academic Mage: Crime Magic -->
 	<quality id="ward_pusher" karma="3" pos="true" type="CHARACTER_TRAITS" max="99">
 		<modifications>
-			<checkmod type="ATTRIBUTE" ref="magic" value="1" what="EDGE_ONLY_TEST" apply="CHARACTER" cond="true"/>
+			<checkmod type="ATTRIBUTE" ref="MAGIC" value="1" what="EDGE_ONLY_TEST" apply="CHARACTER" cond="true"/>
 		</modifications>
 	</quality>
 	<quality id="counter_spirits" karma="15" pos="true" type="CHARACTER_TRAITS"/>
