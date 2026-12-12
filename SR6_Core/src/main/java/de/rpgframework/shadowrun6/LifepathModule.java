@@ -19,6 +19,8 @@ import de.rpgframework.genericrpg.modification.ModificationChoice;
 public class LifepathModule extends ComplexDataItem {
 
 	public enum Type {
+		CHILDHOOD,
+		TEENAGER,
 		ADULT,
 		CHOICES,
 		EVENT

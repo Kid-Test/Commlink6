@@ -1,6 +1,54 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <lifemods>
 
+<!-- childhood modules -->
+
+  <lifemod id="growing_up" type="CHILDHOOD">
+    <choices>
+      <choice uuid="01a266cc-e6c4-7076-b164-6a47a38ca36d" type="SKILL" options="athletics,close_combat,con,electronics,influence,outdoors,perception,stealth" />
+      <choice uuid="01a266cd-38eb-7066-a3f2-3d5d56b9b609" type="SKILL" options="athletics,close_combat,con,electronics,influence,outdoors,perception,stealth" />
+      <choice uuid="01a266cd-84f2-7245-a598-f9fb03709e13" type="SKILL" options="athletics,close_combat,con,electronics,influence,outdoors,perception,stealth" />
+      <choice uuid="01a266cd-cccd-73c0-b541-c36a53b5f40f" type="SKILL" options="athletics,close_combat,con,electronics,influence,outdoors,perception,stealth" />
+		<!-- TODO: skill selected once should not be selectable in the follow on selections -->
+      <choice uuid="01a266d1-4a9f-72ec-870d-3a4b409c1d4b" type="QUALITY" ref="POSITIVE" />
+      <choice uuid="01a266d1-9115-7030-8c31-c50ef5766016" type="QUALITY" ref="NEGATIVE" />
+		<!-- TODO: choice of qualities is optional -->
+	</choices>
+    <modifications>
+      <valmod type="SKILL" ref="CHOICE" choice="01a266cc-e6c4-7076-b164-6a47a38ca36d" value="2" />
+      <valmod type="SKILL" ref="CHOICE" choice="01a266cd-38eb-7066-a3f2-3d5d56b9b609" value="2" />
+      <valmod type="SKILL" ref="CHOICE" choice="01a266cd-84f2-7245-a598-f9fb03709e13" value="2" />
+      <valmod type="SKILL" ref="CHOICE" choice="01a266cd-cccd-73c0-b541-c36a53b5f40f" value="2" />
+	  <itemmod type="QUALITY" ref="CHOICE" choice="01a266d1-4a9f-72ec-870d-3a4b409c1d4b" />
+	  <itemmod type="QUALITY" ref="CHOICE" choice="01a266d1-9115-7030-8c31-c50ef5766016" />
+      <itemmod type="SKILL" ref="knowledge" id="01a266cf-8ba8-7131-b015-8bcc1e745fa9">
+		<decision choice="89ebc659-ba06-4732-b347-6b832842a55b" value="i18n.area_knowledge" />
+      </itemmod>
+    </modifications>
+  </lifemod>
+
+<!-- teenager modules -->
+
+  <lifemod id="coming_of_age" type="TEENAGER">
+    <choices>
+      <choice uuid="01a266d2-9b61-71b8-a0a0-1f091df2580f" type="SKILL" options="astral,cracking,conjuring,exotic_weapons,sorcery,tasking,enchanting,biotech,engineering,athletics,firearms,piloting,outdoors,influence,stealth,con,perception,close_combat,electronics" />
+      <choice uuid="01a266d4-12b0-7353-bd80-d5e302fbbfc5" type="ATTRIBUTE" options="BODY,AGILITY,REACTION,STRENGTH,WILLPOWER,LOGIC,INTUITION,CHARISMA" />
+      <choice uuid="01a266d6-51f0-711d-b5da-d108a8e9848b" type="QUALITY" ref="NEGATIVE,POSITIVE" />
+      <choice uuid="01a266d6-8448-724e-8a59-44a9889a9c42" type="QUALITY" ref="NEGATIVE,POSITIVE" />
+		<!-- TODO: choice of qualities is optional -->
+    </choices>
+    <modifications>
+      <valmod type="SKILL" ref="CHOICE" choice="01a266d2-9b61-71b8-a0a0-1f091df2580f" value="4" />
+      <valmod type="ATTRIBUTE" ref="CHOICE" choice="01a266d4-12b0-7353-bd80-d5e302fbbfc5" value="5" /> <!-- as all attributes start at 1, this sets attribute to 6 -->
+		<!-- TODO: If racial attribute maximum is below six, distribute not allowed points to other attributes -->
+	  <itemmod type="QUALITY" ref="CHOICE" choice="01a266d6-51f0-711d-b5da-d108a8e9848b" />
+	  <itemmod type="QUALITY" ref="CHOICE" choice="01a266d6-8448-724e-8a59-44a9889a9c42" />
+      <valmod type="CREATION_POINTS" ref="NUYEN" value="25000" />
+      <valmod type="CREATION_POINTS" ref="CONTACT_POINTS" value="4" />
+      <allowmod type="CONTACT_TYPES" ref="EXISTING" />
+    </modifications>
+  </lifemod>
+
 <!-- adult modules -->
 
   <lifemod id="academy_training" type="ADULT">
