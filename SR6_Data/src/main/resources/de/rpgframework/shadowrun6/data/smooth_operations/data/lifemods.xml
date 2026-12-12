@@ -36,7 +36,7 @@
       </selmod>
       <valmod type="SKILL" ref="CHOICE" choice="01a23b82-86de-7125-9be9-ee3a2cb0aac9" value="1" />
       <valmod type="CREATION_POINTS" ref="CONTACT_POINTS" value="4" />
-      <allowmod type="CONTACT_TYPES" ref="ANY" />
+      <allowmod type="CONTACT_TYPES" ref="EXISTING" />
     </modifications>
   </lifemod>
 
