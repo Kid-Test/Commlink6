@@ -24,6 +24,10 @@ public class LifepathModule extends ComplexDataItem {
 		ADULT,
 		CHOICES,
 		EVENT
+		;
+		public String getName(Locale loc)  {
+			return Shadowrun6Core.getI18nResources().getString("lifemod.type."+name().toLowerCase());
+		}
 	}
 
 	@Attribute
