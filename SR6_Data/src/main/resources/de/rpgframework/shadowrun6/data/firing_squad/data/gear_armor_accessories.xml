@@ -43,7 +43,7 @@
 		<choices>
 			<choice uuid="c2d17c87-1cfe-4355-9877-a20fe09c170d" type="ITEM_ATTRIBUTE" ref="RATING" options="1,2,3,4"/> 
 		</choices>
-		<attrdef id="PRICE" value="$RATING*5000"/>
+		<attrdef id="PRICE" value="$RATING*10000"/>
 		<attrdef id="DAMAGE_REDUCTION" value="$RATING"/>
    </item>
    <item id="programmable_camouflage" avail="2" price="75" type="ACCESSORY" subtype="ARMOR_BODY">
