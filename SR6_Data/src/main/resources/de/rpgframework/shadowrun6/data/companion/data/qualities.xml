@@ -269,4 +269,20 @@
       </choices>
    </quality>
 
+   <quality id="sinner_nation"	              karma="8" pos="false" type="NORMAL" >
+     <modifications>
+        <itemmod type="SIN" ref="REAL_SIN"/>
+     </modifications>
+   </quality>
+   <quality id="sinner_corp"	              karma="8" pos="false" type="NORMAL" >
+     <modifications>
+        <itemmod type="SIN" ref="REAL_SIN"/>
+     </modifications>
+   </quality>
+   <quality id="sinner_criminal"	              karma="8" pos="false" type="NORMAL" >
+     <modifications>
+        <itemmod type="SIN" ref="REAL_SIN"/>
+     </modifications>
+   </quality>
+
 </qualities>
